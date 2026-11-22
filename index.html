@@ -1,713 +1,1300 @@
-<!DOCTYPE html>
+​<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BAC IN POCKET | نجاحك في جيبك - بكالوريا آداب تونس</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>BAC IN POCKET | نجاحك في جيبك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #f8fafc;
+    :root {
+      --blue: #1E6FA8;
+      --blue-dark: #155380;
+      --blue-light: #EBF4FB;
+      --orange: #F58220;
+      --orange-dark: #D96B0E;
+      --orange-light: #FFF3E8;
+      --bg: #F4F7FA;
+      --card: #FFFFFF;
+      --text: #1B2A38;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --success: #16A34A;
+      --danger: #DC2626;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(30, 111, 168, 0.08);
     }
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+      color: #fff;
+      padding: 16px 20px 22px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 8px 24px rgba(21, 83, 128, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
+
+    .header-top {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 50px; height: 50px; border-radius: 14px;
+      background: #fff; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      border: 2px solid var(--orange);
+      position: relative;
+    }
+    .brand-logo .aplus { font-weight: 900; font-size: 17px; color: var(--orange); line-height: 1; }
+    .brand-logo .bac-mini { font-weight: 900; font-size: 11px; color: var(--blue); line-height: 1.1; }
+    .brand-text h1 { font-size: 20px; font-weight: 900; letter-spacing: 0.5px; }
+    .brand-text h1 span { color: var(--orange); }
+    .brand-text p { font-size: 12px; color: #DCEBFA; font-weight: 600; }
+
+    .user-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.14);
+      padding: 6px 12px; border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .xp-badge {
+      background: var(--orange); color: #fff;
+      padding: 3px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 800;
+    }
+    .vip-tag {
+      background: #FFD166; color: #1B2A38;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 900;
+    }
+
+    /* Navigation */
+    .nav-wrap { max-width: 1100px; margin: 14px auto 0; overflow-x: auto; }
+    .nav-tabs { display: flex; gap: 8px; min-width: max-content; }
+    .nav-btn {
+      background: rgba(255,255,255,0.12); color: #fff;
+      border: none; padding: 8px 16px; border-radius: 12px;
+      font-weight: 700; font-size: 13px; cursor: pointer;
+      transition: 0.2s; display: flex; align-items: center; gap: 6px;
+    }
+    .nav-btn.active { background: var(--orange); color: #fff; box-shadow: 0 4px 12px rgba(245, 130, 32, 0.35); }
+    .nav-btn:hover:not(.active) { background: rgba(255,255,255,0.22); }
+
+    /* Container & Sections */
+    .container { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero Motivation & Countdown */
+    .hero-banner {
+      background: linear-gradient(120deg, #fff 0%, var(--blue-light) 100%);
+      border: 1px solid #D5E7F7;
+      border-right: 6px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+    .hero-quote h3 { color: var(--blue-dark); font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .hero-quote p { color: var(--text); font-size: 13.5px; line-height: 1.6; }
+    .countdown-box {
+      background: var(--blue); color: #fff;
+      padding: 12px 18px; border-radius: 14px; text-align: center;
+      min-width: 135px; border-bottom: 4px solid var(--orange);
+    }
+    .countdown-box .days { font-size: 26px; font-weight: 900; color: #FFD166; line-height: 1.1; }
+    .countdown-box span { font-size: 12px; font-weight: 700; }
+
+    /* Mood Booster & Daily Goal */
+    .quick-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-bottom: 22px;
+    }
+    .card {
+      background: var(--card); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow); border: 1px solid var(--border);
+    }
+    .card-title {
+      font-size: 16px; font-weight: 800; color: var(--blue-dark);
+      margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .mood-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mood-btn {
+      background: var(--orange-light); color: var(--orange-dark);
+      border: 1px solid #FAD3B0; padding: 6px 12px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .mood-btn:hover { background: var(--orange); color: #fff; }
+    .mood-reply { margin-top: 10px; font-size: 13px; color: var(--blue-dark); font-weight: 600; background: var(--blue-light); padding: 10px; border-radius: 10px; display: none; }
+
+    /* 6 Subjects Grid */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .subject-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      box-shadow: var(--shadow);
+      transition: 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .subject-card:hover, .subject-card.selected {
+      border-color: var(--orange);
+      transform: translateY(-3px);
+    }
+    .subject-icon {
+      width: 52px; height: 52px; margin: 0 auto 10px;
+      border-radius: 14px;
+      background: var(--blue-light); color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 900;
+    }
+    .subject-card.selected .subject-icon { background: var(--orange); color: #fff; }
+    .subject-name { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .progress-mini { height: 6px; background: #E2E8F0; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .progress-mini-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--orange)); width: 0%; transition: 0.3s; }
+    .progress-label { font-size: 11px; color: var(--muted); margin-top: 4px; font-weight: 700; }
+
+    /* Filters & Content Cards */
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+    .chip {
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer; color: var(--text);
+    }
+    .chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .contents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .content-item {
+      background: #fff; border-radius: var(--radius); padding: 16px;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .badge-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .type-badge {
+      background: var(--blue-light); color: var(--blue-dark);
+      padding: 3px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 800;
+    }
+    .access-badge.free { background: #DCFCE7; color: #166534; padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; }
+    .access-badge.vip { background: var(--orange-light); color: var(--orange-dark); padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; }
+    .content-title { font-size: 16px; font-weight: 800; color: var(--text); }
+    .content-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .content-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons & Inputs */
+    .btn {
+      border: none; border-radius: 11px; padding: 9px 14px;
+      font-weight: 800; font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-orange:hover { background: var(--orange-dark); }
+    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-outline.done { background: #DCFCE7; border-color: #16A34A; color: #166534; }
+    .btn-danger { background: #FEE2E2; color: var(--danger); }
+
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 6px; color: var(--text); }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      border: 1.5px solid var(--border); font-size: 14px; background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
+
+    /* Study Room (Pomodoro) */
+    .study-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .timer-display {
+      font-size: 54px; font-weight: 900; text-align: center;
+      color: var(--blue-dark); margin: 16px 0;
+      background: var(--blue-light); border-radius: 18px; padding: 18px;
+      border: 2px dashed var(--orange);
+    }
+    .todo-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 12px; background: var(--bg); border-radius: 10px; margin-bottom: 8px;
+    }
+    .todo-item.checked span { text-decoration: line-through; color: var(--muted); }
+
+    /* Calculator */
+    .calc-row {
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px;
+      align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .avg-result {
+      margin-top: 16px; padding: 16px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: #fff; text-align: center; font-size: 20px; font-weight: 900;
+    }
+
+    /* Modal Viewer */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 20px; width: 100%; max-width: 820px;
+      max-height: 90vh; overflow-y: auto; padding: 20px; position: relative;
+    }
+    .viewer-frame { width: 100%; height: 62vh; border: 1px solid var(--border); border-radius: 12px; }
+    .text-reader {
+      background: #F8FAFC; padding: 18px; border-radius: 12px;
+      line-height: 1.9; font-size: 16px; white-space: pre-wrap; border: 1px solid var(--border);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--text); color: #fff; padding: 11px 20px;
+      border-radius: 999px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 200; display: none;
+    }
+    .hidden { display: none !important; }
   </style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col">
+<body>
 
-  <!-- الشريط العلوي -->
-  <header class="glass-nav border-b border-slate-200 sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('library')">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center font-black text-lg shadow-sm">
-          BP
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-logo">
+          <span class="aplus">A+</span>
+          <span class="bac-mini">BAC</span>
         </div>
-        <div>
-          <h1 class="font-black text-lg leading-tight text-slate-900">BAC IN POCKET</h1>
-          <p class="text-xs text-emerald-700 font-semibold">نجاحك في جيبك • بكالوريا آداب</p>
+        <div class="brand-text">
+          <h1>BAC IN <span>POCKET</span></h1>
+          <p>نجاحك في جيبك • رفيقك للتميّز في البكالوريا</p>
         </div>
       </div>
 
-      <div id="authHeaderArea" class="flex items-center gap-2">
-        <button onclick="openAuthModal('login')" class="px-4 py-2 text-sm font-bold text-emerald-700 hover:bg-emerald-50 rounded-xl transition">
-          دخول
-        </button>
-        <button onclick="openAuthModal('signup')" class="px-4 py-2 text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-sm transition">
-          حساب جديد
-        </button>
+      <div class="user-pill" id="headerUserStatus">
+        <span id="userGreeting" style="font-size:13px;font-weight:700;">زائر</span>
+        <span class="xp-badge" id="headerPoints">0 XP</span>
+        <span class="vip-tag hidden" id="headerVipBadge">VIP 👑</span>
+        <button class="btn btn-orange" style="padding:5px 11px;font-size:12px;" onclick="switchTab('account')">حسابي</button>
+      </div>
+    </div>
+
+    <div class="nav-wrap">
+      <div class="nav-tabs">
+        <button class="nav-btn active" data-tab="library" onclick="switchTab('library')">📚 المكتبة والمواد</button>
+        <button class="nav-btn" data-tab="studyroom" onclick="switchTab('studyroom')">⏱️ قاعة المراجعة</button>
+        <button class="nav-btn" data-tab="calculator" onclick="switchTab('calculator')">🧮 حاسبة المعدل</button>
+        <button class="nav-btn" data-tab="account" onclick="switchTab('account')">👤 الحساب والاشتراك</button>
+        <button class="nav-btn hidden" id="adminNavBtn" data-tab="admin" onclick="switchTab('admin')">⚙️ إدارة التطبيق</button>
       </div>
     </div>
   </header>
 
-  <!-- القسم الترحيبي -->
-  <section class="bg-gradient-to-bl from-emerald-900 via-emerald-800 to-teal-900 text-white py-10 px-4">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="space-y-3 text-center md:text-right">
-        <span class="inline-block px-3 py-1 bg-emerald-500/20 border border-emerald-400/30 rounded-full text-xs font-bold text-emerald-200">
-          الجمهورية التونسية • شعبة الآداب
-        </span>
-        <h2 class="text-2xl md:text-4xl font-black leading-snug">
-          كل دروسك، ملخصاتك، ومواضيع البكالوريا في مكان واحد
-        </h2>
-        <p class="text-emerald-100/90 text-sm md:text-base max-w-2xl">
-          منصة تعليمية منظمة لتلاميذ بكالوريا آداب: دروس مركّزة، منهجيات المقال الفلسفي والأدبي، مواضيع مرفقة بالإصلاح، وحاسبة المعدل.
-        </p>
-      </div>
+  <div class="container">
 
-      <!-- شريط التنقل بين الأقسام -->
-      <div class="flex flex-wrap justify-center gap-2 bg-white/10 p-2 rounded-2xl backdrop-blur-sm border border-white/15">
-        <button id="tab-library" onclick="switchTab('library')" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-emerald-900 shadow transition">
-          📚 المكتبة والدروس
-        </button>
-        <button id="tab-calculator" onclick="switchTab('calculator')" class="px-4 py-2.5 rounded-xl text-sm font-bold text-white hover:bg-white/15 transition">
-          🧮 حاسبة المعدل
-        </button>
-        <button id="tab-admin" onclick="switchTab('admin')" class="hidden px-4 py-2.5 rounded-xl text-sm font-bold bg-amber-400 text-slate-900 hover:bg-amber-300 shadow transition">
-          ⚙️ لوحة الأدمن
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- المحتوى الرئيسي -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
-
-    <!-- تنبيهات النظام -->
-    <div id="toastBox" class="hidden fixed bottom-5 left-5 right-5 md:left-auto md:right-6 md:w-96 z-50 p-4 rounded-2xl shadow-xl font-bold text-sm text-white transition-all"></div>
-
-    <!-- القسم 1: المكتبة والدروس -->
-    <div id="view-library" class="space-y-6">
-      <!-- شريط تصفية المواد والبحث -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <div class="flex flex-col md:flex-row gap-3">
-          <input id="searchInput" type="text" oninput="renderContents()" placeholder="ابحث عن درس، محور، منهجية، أو فرض..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-600 text-sm" />
-          <select id="typeFilter" onchange="renderContents()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold focus:outline-none focus:border-emerald-600">
-            <option value="all">كل الأنواع</option>
-            <option value="lesson">درس / ملخص</option>
-            <option value="exam">فرض / بكالوريا</option>
-            <option value="method">منهجية</option>
-          </select>
+    <!-- 1. LIBRARY & SUBJECTS -->
+    <section id="sec-library" class="section active">
+      <div class="hero-banner">
+        <div class="hero-quote">
+          <h3>💡 نصيحة اليوم للبكالوريا</h3>
+          <p id="dailyQuoteText">الفلسفة ليست حفظاً للأقوال، بل قدرة على بناء إشكالية ومناقشتها بحجج متماسكة. خصّص اليوم 30 دقيقة لتحليل نص!</p>
         </div>
-
-        <!-- أزرار المواد -->
-        <div id="subjectsBar" class="flex items-center gap-2 overflow-x-auto pb-1">
-          <button onclick="selectSubject('all')" data-sub="all" class="sub-chip px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shrink-0">
-            الكل
-          </button>
+        <div class="countdown-box">
+          <div class="days" id="bacCountdown">--</div>
+          <span>يوماً على البكالوريا</span>
         </div>
       </div>
 
-      <!-- شبكة عرض المحتويات -->
-      <div id="contentsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="col-span-full text-center py-12 text-slate-400 font-semibold">
-          جاري تحميل المحتوى التعليمي...
+      <div class="quick-bar">
+        <div class="card">
+          <div class="card-title">
+            <span>🔥 طاقتك وتحفيزك الآن</span>
+            <span style="font-size:12px;color:var(--orange);" id="levelTitle">المستوى: مجتهد</span>
+          </div>
+          <div class="mood-btns">
+            <button class="mood-btn" onclick="boostMood('tired')">😴 فاقد التركيز</button>
+            <button class="mood-btn" onclick="boostMood('stressed')">😰 متوتر من الفروض</button>
+            <button class="mood-btn" onclick="boostMood('ready')">🚀 جاهز للانطلاق</button>
+          </div>
+          <div class="mood-reply" id="moodReply"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🎯 رصيد الإنجاز والنقاط</span>
+            <span style="font-size:12px;color:var(--blue);" id="streakDisplay">🔥 1 يوم متتالي</span>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">أتمم مراجعة الدروس أو جلسات قاعة المراجعة لربح نقاط XP والارتقاء إلى رتبة <strong>نخبة A+</strong>.</p>
+          <div class="progress-mini"><div class="progress-mini-fill" id="globalProgressBar" style="width:15%;"></div></div>
+          <div class="progress-label" id="globalProgressText">0 XP • واصل التقدّم!</div>
         </div>
       </div>
-    </div>
 
-    <!-- القسم 2: حاسبة معدل بكالوريا آداب -->
-    <div id="view-calculator" class="hidden max-w-3xl mx-auto">
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-8 space-y-6">
-        <div class="border-b border-slate-100 pb-4">
-          <h3 class="text-xl font-black text-slate-900">حاسبة معدل بكالوريا آداب (تونس)</h3>
-          <p class="text-sm text-slate-500 mt-1">أدخل أعدادك في كل مادة لحساب المعدل التقديري وفق الضوارب الرسمية.</p>
+      <h2 style="font-size:18px;font-weight:900;margin-bottom:12px;color:var(--blue-dark);">اختر المادة للمراجعة:</h2>
+      <div class="subjects-grid" id="subjectsGrid"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span id="currentSubjectHeader">📂 كل المحتويات التعليمية</span>
+          <button class="btn btn-outline" style="font-size:12px;padding:5px 10px;" onclick="selectSubject('الكل')">عرض الكل</button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="calcInputs">
-          <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200/70">
-            <label class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-              <span>العربية</span><span class="text-emerald-700">الضارب 4</span>
-            </label>
-            <input type="number" step="0.25" min="0" max="20" data-coef="4" class="grade-input w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold" placeholder="مثال: 13.5">
-          </div>
-          <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200/70">
-            <label class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-              <span>الفلسفة</span><span class="text-emerald-700">الضارب 4</span>
-            </label>
-            <input type="number" step="0.25" min="0" max="20" data-coef="4" class="grade-input w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold" placeholder="مثال: 12">
-          </div>
-          <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200/70">
-            <label class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-              <span>التاريخ والجغرافيا</span><span class="text-emerald-700">الضارب 3</span>
-            </label>
-            <input type="number" step="0.25" min="0" max="20" data-coef="3" class="grade-input w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold" placeholder="مثال: 14">
-          </div>
-          <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200/70">
-            <label class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-              <span>الفرنسية</span><span class="text-emerald-700">الضارب 2</span>
-            </label>
-            <input type="number" step="0.25" min="0" max="20" data-coef="2" class="grade-input w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold" placeholder="مثال: 11.5">
-          </div>
-          <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200/70">
-            <label class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-              <span>الإنجليزية</span><span class="text-emerald-700">الضارب 2</span>
-            </label>
-            <input type="number" step="0.25" min="0" max="20" data-coef="2" class="grade-input w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold" placeholder="مثال: 13">
-          </div>
-          <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200/70">
-            <label class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-              <span>التفكير الإسلامي</span><span class="text-emerald-700">الضارب 1</span>
-            </label>
-            <input type="number" step="0.25" min="0" max="20" data-coef="1" class="grade-input w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold" placeholder="مثال: 15">
-          </div>
-          <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200/70">
-            <label class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-              <span>التربية البدنية</span><span class="text-emerald-700">الضارب 1</span>
-            </label>
-            <input type="number" step="0.25" min="0" max="20" data-coef="1" class="grade-input w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold" placeholder="مثال: 16">
-          </div>
-          <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200/70">
-            <label class="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-              <span>الإعلامية / اختيارية</span><span class="text-emerald-700">الضارب 1</span>
-            </label>
-            <input type="number" step="0.25" min="0" max="20" data-coef="1" class="grade-input w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold" placeholder="مثال: 14">
-          </div>
+        <div class="filter-bar" id="typeFilters">
+          <button class="chip active" onclick="filterByType('الكل', this)">الكل</button>
+          <button class="chip" onclick="filterByType('درس / ملخص', this)">درس / ملخص</button>
+          <button class="chip" onclick="filterByType('فرض / بكالوريا', this)">فرض / بكالوريا</button>
+          <button class="chip" onclick="filterByType('منهجية', this)">منهجية</button>
+          <button class="chip" onclick="filterByType('نصوص', this)">نصوص</button>
+          <button class="chip" onclick="filterByType('فيديوات', this)">فيديوات</button>
+          <button class="chip" onclick="filterByType('PDF', this)">PDF</button>
+          <button class="chip" onclick="filterByType('HTML', this)">HTML</button>
+          <button class="chip" onclick="filterByType('المفضلة', this)">⭐ المفضلة</button>
         </div>
 
-        <button onclick="calculateBacScore()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-2xl shadow transition">
-          احسب المعدل الآن
-        </button>
-
-        <div id="calcResult" class="hidden p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-1">
-          <p class="text-xs font-bold text-emerald-700">المعدل النهائي التقديري</p>
-          <p id="scoreValue" class="text-3xl font-black text-emerald-900">0.00 / 20</p>
-          <p id="scoreMention" class="text-sm font-bold text-slate-700"></p>
+        <div class="contents-grid" id="contentsList">
+          <p style="color:var(--muted);">جاري تحميل الدروس والموارد...</p>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- القسم 3: لوحة تحكم الأدمن -->
-    <div id="view-admin" class="hidden space-y-8">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- إضافة مادة جديدة -->
-        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4 h-fit">
-          <h3 class="text-lg font-black text-slate-900">1. إضافة مادة دراسية</h3>
-          <form onsubmit="handleAddSubject(event)" class="space-y-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">اسم المادة</label>
-              <input id="newSubjectName" type="text" required placeholder="مثال: الفلسفة" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">الضارب</label>
-              <input id="newSubjectCoef" type="number" value="4" min="1" max="6" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
-            </div>
-            <button type="submit" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-sm transition">
-              + إضافة المادة
-            </button>
-          </form>
+    <!-- 2. VIRTUAL STUDY ROOM -->
+    <section id="sec-studyroom" class="section">
+      <div class="study-grid">
+        <div class="card">
+          <div class="card-title">
+            <span>⏱️ مؤقّت التركيز الذكي (Pomodoro)</span>
+            <span class="xp-badge">+20 XP لكل جلسة</span>
+          </div>
+          <div class="form-group">
+            <label>المادة التي تراجعها الآن:</label>
+            <select id="roomSubjectSelect" onchange="loadRoomResources()"></select>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button class="chip active" onclick="setTimerMinutes(25, this)">25 د تركيز</button>
+            <button class="chip" onclick="setTimerMinutes(45, this)">45 د تحرير</button>
+            <button class="chip" onclick="setTimerMinutes(5, this)">5 د راحة</button>
+          </div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div style="display:flex;gap:10px;justify-content:center;">
+            <button class="btn btn-orange" onclick="startTimer()">▶️ ابدأ الجلسة</button>
+            <button class="btn btn-outline" onclick="pauseTimer()">⏸️ إيقاف</button>
+            <button class="btn btn-outline" onclick="resetTimer()">🔄 إعادة</button>
+          </div>
         </div>
 
-        <!-- نشر درس أو رفع ملف PDF -->
-        <div class="lg:col-span-2 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
-          <h3 class="text-lg font-black text-slate-900">2. نشر محتوى تعليمي جديد</h3>
-          <form id="addContentForm" onsubmit="handleAddContent(event)" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">المادة</label>
-                <select id="contentSubjectSelect" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"></select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">نوع المحتوى</label>
-                <select id="contentTypeSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
-                  <option value="lesson">درس / ملخص</option>
-                  <option value="exam">فرض / بكالوريا</option>
-                  <option value="method">منهجية</option>
-                </select>
-              </div>
-            </div>
+        <div class="card">
+          <div class="card-title"><span>✅ أهداف هذه الحصة</span></div>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <input type="text" id="todoInput" placeholder="مثلاً: تلخيص محور الدولة والسلطة..." />
+            <button class="btn btn-primary" onclick="addTodo()">إضافة</button>
+          </div>
+          <div id="todoList"></div>
 
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">عنوان الدرس أو الملف</label>
-              <input id="contentTitle" type="text" required placeholder="مثال: ملخص محور الإنية والغيرية - الفلسفة" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">وصف مختصر أو نص الملخص</label>
-              <textarea id="contentBody" rows="3" placeholder="اكتب نبذة عن الدرس أو عناصر المحور..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-              <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">رفع ملف PDF (اختياري)</label>
-                <input id="contentFile" type="file" accept=".pdf,.doc,.docx,.png,.jpg" class="w-full text-xs text-slate-500 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
-              </div>
-              <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer pt-4">
-                <input id="contentIsPro" type="checkbox" class="w-4 h-4 rounded text-emerald-600">
-                <span>محتوى حصري لمشتركي Pro فقط</span>
-              </label>
-            </div>
-
-            <button id="publishBtn" type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-sm shadow transition">
-              نشر المحتوى في المنصة
-            </button>
-          </form>
+          <div class="form-group" style="margin-top:16px;">
+            <label>📝 دفتر التلخيص والشواهد السريع:</label>
+            <textarea id="quickNotes" rows="4" placeholder="اكتب هنا أهم الأفكار، الشواهد الفلسفية أو الأدبية..." oninput="saveNotes()"></textarea>
+          </div>
         </div>
       </div>
-    </div>
 
-  </main>
-
-  <!-- نافذة قراءة الدرس -->
-  <div id="readerModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
-        <div>
-          <span id="modalBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700"></span>
-          <h3 id="modalTitle" class="text-lg font-black text-slate-900 mt-1"></h3>
-        </div>
-        <button onclick="closeReaderModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+      <div class="card" style="margin-top:18px;">
+        <div class="card-title"><span id="roomResTitle">📚 موارد المادة المختارة داخل القاعة</span></div>
+        <div class="contents-grid" id="roomResourcesGrid"></div>
       </div>
-      <div class="p-6 overflow-y-auto space-y-4 text-sm leading-relaxed text-slate-700 whitespace-pre-line" id="modalBody"></div>
-      <div id="modalFooter" class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end gap-2"></div>
+    </section>
+
+    <!-- 3. BAC CALCULATOR -->
+    <section id="sec-calculator" class="section">
+      <div class="card" style="max-width:680px;margin:0 auto;">
+        <div class="card-title"><span>🧮 حاسبة معدل البكالوريا (شعبة الآداب)</span></div>
+        <div id="calcInputs"></div>
+        <button class="btn btn-orange" style="width:100%;margin-top:14px;padding:12px;" onclick="calculateBac()">احسب المعدل التقديري</button>
+        <div class="avg-result hidden" id="avgResultBox"></div>
+      </div>
+    </section>
+
+    <!-- 4. ACCOUNT & SUBSCRIPTION -->
+    <section id="sec-account" class="section">
+      <div class="study-grid">
+        <!-- Auth Box -->
+        <div class="card" id="authCard">
+          <div class="card-title"><span id="authModeTitle">🔐 تسجيل الدخول أو إنشاء حساب</span></div>
+          <div class="form-group" id="nameFieldGroup">
+            <label>الاسم الكامل:</label>
+            <input type="text" id="authName" placeholder="أدخل اسمك ولقبك" />
+          </div>
+          <div class="form-group">
+            <label>البريد الإلكتروني:</label>
+            <input type="email" id="authEmail" placeholder="example@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label>كلمة السر:</label>
+            <input type="password" id="authPassword" placeholder="6 أحرف على الأقل" />
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" style="flex:1;" onclick="handleLogin()">تسجيل الدخول</button>
+            <button class="btn btn-orange" style="flex:1;" onclick="handleSignUp()">إنشاء حساب جديد</button>
+          </div>
+        </div>
+
+        <!-- Logged-in Profile Box -->
+        <div class="card hidden" id="profileCard">
+          <div class="card-title">
+            <span>👤 ملف التلميذ</span>
+            <button class="btn btn-danger" style="padding:5px 10px;font-size:12px;" onclick="handleLogout()">خروج</button>
+          </div>
+          <p style="margin-bottom:6px;"><strong>الاسم:</strong> <span id="profName"></span></p>
+          <p style="margin-bottom:6px;"><strong>البريد:</strong> <span id="profEmail"></span></p>
+          <p style="margin-bottom:6px;"><strong>حالة الاشتراك:</strong> <span id="profStatus"></span></p>
+          <p style="margin-bottom:12px;"><strong>رصيد النقاط:</strong> <span id="profPoints" style="color:var(--orange);font-weight:900;"></span></p>
+        </div>
+
+        <!-- VIP Activation Box -->
+        <div class="card">
+          <div class="card-title"><span>👑 تفعيل اشتراك VIP</span></div>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px;">
+            افتح جميع الفروض المصلحة، الفيديوات الحصرية، وملفات الـ PDF وHTML التفاعلية لكامل السنة الدراسية.
+          </p>
+          <div style="background:var(--orange-light);padding:12px;border-radius:12px;margin-bottom:14px;font-size:13px;">
+            <strong>💳 طريقة الاشتراك في تونس:</strong><br/>
+            تواصل معنا للحصول على كود التفعيل الفوري عبر D17 أو تحويل بريدي، ثم أدخل الكود في الخانة أسفله:
+          </div>
+          <div class="form-group">
+            <label>أدخل كود التفعيل (VIP Code):</label>
+            <input type="text" id="vipCodeInput" placeholder="مثال: BAC-2027-XXXX" style="text-transform:uppercase;" />
+          </div>
+          <button class="btn btn-orange" style="width:100%;" onclick="redeemVipCode()">تفعيل الاشتراك الآن 🚀</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ADMIN PANEL -->
+    <section id="sec-admin" class="section">
+      <div class="study-grid">
+        <!-- Add Content + File Upload -->
+        <div class="card">
+          <div class="card-title"><span>➕ إضافة محتوى جديد (رفع من الجهاز)</span></div>
+          <div class="form-group">
+            <label>عنوان الدرس / الملف:</label>
+            <input type="text" id="admTitle" placeholder="مثلاً: منهجية تحليل نص فلسفي" />
+          </div>
+          <div class="form-group">
+            <label>المادة:</label>
+            <select id="admSubject"></select>
+          </div>
+          <div class="form-group">
+            <label>نوع المحتوى:</label>
+            <select id="admType">
+              <option value="درس / ملخص">درس / ملخص</option>
+              <option value="فرض / بكالوريا">فرض / بكالوريا</option>
+              <option value="منهجية">منهجية</option>
+              <option value="نصوص">نصوص</option>
+              <option value="فيديوات">فيديوات</option>
+              <option value="PDF">PDF</option>
+              <option value="HTML">HTML</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>مستوى الوصول:</label>
+            <select id="admAccess">
+              <option value="free">مجاني للجميع (Free)</option>
+              <option value="vip">للمشتركين فقط (VIP 👑)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>📁 رفع ملف من جهازك (PDF, Video, HTML, TXT):</label>
+            <input type="file" id="admFile" accept=".pdf,.html,.htm,.txt,video/*" />
+          </div>
+          <div class="form-group">
+            <label>أو اكتب النص / الوصف مباشرة:</label>
+            <textarea id="admBodyText" rows="4" placeholder="يمكنك كتابة النص التعليمي هنا أو وصف مختصر للملف..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>رابط خارجي إضافي (اختياري):</label>
+            <input type="url" id="admUrl" placeholder="https://..." />
+          </div>
+          <button class="btn btn-orange" style="width:100%;" id="publishBtn" onclick="publishContent()">📤 نشر المحتوى الآن</button>
+        </div>
+
+        <!-- VIP Codes Generator & Students -->
+        <div class="card">
+          <div class="card-title"><span>🎟️ توليد أكواد اشتراك VIP</span></div>
+          <div style="display:flex;gap:8px;margin-bottom:14px;">
+            <select id="codeDuration">
+              <option value="30">شهر واحد (30 يوماً)</option>
+              <option value="90">ثلاثية (90 يوماً)</option>
+              <option value="365">سنة كاملة (365 يوماً)</option>
+            </select>
+            <button class="btn btn-primary" onclick="generateVipCode()">توليد كود</button>
+          </div>
+          <div id="vipCodesList" style="max-height:220px;overflow-y:auto;margin-bottom:18px;"></div>
+
+          <div class="card-title"><span>👥 التلاميذ المسجلون</span></div>
+          <div id="studentsList" style="max-height:240px;overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <!-- Manage Existing Contents -->
+      <div class="card" style="margin-top:18px;">
+        <div class="card-title"><span>🗂️ إدارة المحتوى المنشور</span></div>
+        <div id="adminContentsList"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Content Reader / Player Modal -->
+  <div class="modal-backdrop" id="viewerModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 id="modalTitle" style="color:var(--blue-dark);font-weight:900;"></h3>
+        <button class="btn btn-danger" onclick="closeModal()">✕ إغلاق</button>
+      </div>
+      <div id="modalBody"></div>
     </div>
   </div>
 
-  <!-- نافذة تسجيل الدخول / إنشاء حساب -->
-  <div id="authModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-5 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h3 id="authModalTitle" class="text-xl font-black text-slate-900">تسجيل الدخول</h3>
-        <button onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600">✕</button>
-      </div>
-
-      <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
-        <div id="fullNameWrapper" class="hidden">
-          <label class="block text-xs font-bold text-slate-600 mb-1">الاسم الكامل</label>
-          <input id="authFullName" type="text" placeholder="أدخل اسمك ولقبك" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">البريد الإلكتروني</label>
-          <input id="authEmail" type="email" required placeholder="example@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">كلمة المرور</label>
-          <input id="authPassword" type="password" required minlength="6" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
-        </div>
-        <button id="authSubmitBtn" type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-sm shadow transition">
-          متابعة
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- التذييل -->
-  <footer class="bg-white border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500 font-semibold">
-    BAC IN POCKET © 2026 — نجاحك في جيبك • منصة بكالوريا آداب تونس
-  </footer>
+  <div class="toast" id="toast"></div>
 
   <script>
-    // إعداد الاتصال بـ Supabase
+    // ==========================================
+    // 1. SUPABASE & ADMIN CONFIGURATION
+    // ==========================================
     const SUPABASE_URL = 'https://qerhvojlxiebfncbekdw.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_CK_zK9ImgKDbAT-Kk6J_-A_ARkk8zYd';
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const SUPABASE_ANON_KEY = 'sb_publishable_CK_zK9ImgKDbAT-Kk6J_-A_ARkk8zYd';
+    const ADMIN_EMAIL = 'imedslimi910@gmail.com';
 
-    let currentUser = null;
-    let currentProfile = null;
-    let allSubjects = [];
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const SUBJECTS = [
+      { name: 'الفلسفة', icon: '🧠', coeff: 4 },
+      { name: 'العربية', icon: '📖', coeff: 4 },
+      { name: 'التاريخ والجغرافيا', icon: '🌍', coeff: 3 },
+      { name: 'التفكير الإسلامي', icon: '🕌', coeff: 1 },
+      { name: 'الفرنسية', icon: '🇫🇷', coeff: 2 },
+      { name: 'الإنجليزية', icon: '🇬🇧', coeff: 2 }
+    ];
+
+    const QUOTES = [
+      'الفلسفة ليست حفظاً للأقوال، بل قدرة على بناء إشكالية ومناقشتها بحجج متماسكة.',
+      'في العربية: اقرأ النص ثلاث مرات قبل الشروع في التفكيك، ففهم البناء نصف الإجابة.',
+      'التاريخ والجغرافيا مادة منهجية بامتياز: مقدمة واضحة، تخطيط منظم، وخاتمة تفتح أفقاً.',
+      'قليل دائم خير من كثير منقطع: 45 دقيقة من التركيز العميق تصنع الفارق كل يوم.',
+      'علامة A+ تُبنى اليوم بتركيزك في المراجعة وحلّك للتمارين، واصل بثقة!'
+    ];
+
     let allContents = [];
-    let selectedSubjectId = 'all';
-    let authMode = 'login';
+    let selectedSubject = 'الكل';
+    let selectedType = 'الكل';
+    let currentUser = null;
+    let userProfile = {
+      points: Number(localStorage.getItem('bac_points') || 0),
+      completed: JSON.parse(localStorage.getItem('bac_completed') || '[]'),
+      favorites: JSON.parse(localStorage.getItem('bac_favorites') || '[]'),
+      is_vip: false,
+      role: 'student'
+    };
 
-    // عرض الإشعارات
-    function showToast(msg, isError = false) {
-      const box = document.getElementById('toastBox');
-      box.textContent = msg;
-      box.className = `fixed bottom-5 left-5 right-5 md:left-auto md:right-6 md:w-96 z-50 p-4 rounded-2xl shadow-xl font-bold text-sm text-white ${isError ? 'bg-rose-600' : 'bg-emerald-700'}`;
-      box.classList.remove('hidden');
-      setTimeout(() => box.classList.add('hidden'), 4000);
+    // ==========================================
+    // 2. INITIALIZATION
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      initCountdown();
+      initDailyQuote();
+      populateSubjectSelectors();
+      renderSubjectsGrid();
+      renderCalculator();
+      renderTodos();
+      document.getElementById('quickNotes').value = localStorage.getItem('bac_notes') || '';
+
+      await checkUserSession();
+      await fetchContents();
+      loadRoomResources();
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3200);
     }
 
-    // التبديل بين التبويبات
-    function switchTab(tab) {
-      ['library', 'calculator', 'admin'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.add('hidden');
-        const btn = document.getElementById(`tab-${t}`);
-        if (btn && t !== 'admin') {
-          btn.className = 'px-4 py-2.5 rounded-xl text-sm font-bold text-white hover:bg-white/15 transition';
-        }
-      });
-      document.getElementById(`view-${tab}`).classList.remove('hidden');
-      const activeBtn = document.getElementById(`tab-${tab}`);
-      if (activeBtn && tab !== 'admin') {
-        activeBtn.className = 'px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-emerald-900 shadow transition';
+    function switchTab(tabName) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`sec-${tabName}`).classList.add('active');
+      const activeBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    function initCountdown() {
+      const bacDate = new Date('2027-06-09T08:00:00');
+      const now = new Date();
+      const diff = Math.max(0, Math.ceil((bacDate - now) / (1000 * 60 * 60 * 24)));
+      document.getElementById('bacCountdown').textContent = diff;
+    }
+
+    function initDailyQuote() {
+      const idx = new Date().getDate() % QUOTES.length;
+      document.getElementById('dailyQuoteText').textContent = QUOTES[idx];
+    }
+
+    function boostMood(type) {
+      const box = document.getElementById('moodReply');
+      const msgs = {
+        tired: 'خذ 10 دقائق راحة بعيداً عن الشاشة، اشرب كوب ماء، ثم ابدأ بجلسة 25 دقيقة خفيفة لمراجعة ملخص قصير.',
+        stressed: 'التوتر طبيعي دليل حرصك! قسّم المراجعة إلى مهام صغيرة في قاعة المراجعة وابدأ بأسهل درس.',
+        ready: 'رائع! افتح قاعة المراجعة الآن، اضبط مؤقّت 45 دقيقة واكسب +20 نقطة XP!'
+      };
+      box.textContent = msgs[type];
+      box.style.display = 'block';
+    }
+
+    // ==========================================
+    // 3. AUTHENTICATION & PROFILES
+    // ==========================================
+    async function checkUserSession() {
+      const { data: { session } } = await db.auth.getSession();
+      if (session && session.user) {
+        currentUser = session.user;
+        await loadOrCreateProfile(currentUser);
+      }
+      updateUserUI();
+    }
+
+    async function loadOrCreateProfile(user) {
+      const isAdminEmail = (user.email || '').toLowerCase() === ADMIN_EMAIL;
+      let { data, error } = await db.from('profiles').select('*').eq('id', user.id).single();
+
+      if (!data) {
+        const newProf = {
+          id: user.id,
+          email: user.email,
+          full_name: user.user_metadata?.full_name || user.email.split('@')[0],
+          role: isAdminEmail ? 'admin' : 'student',
+          is_vip: isAdminEmail,
+          points: userProfile.points,
+          completed_items: userProfile.completed,
+          favorites: userProfile.favorites
+        };
+        const res = await db.from('profiles').insert(newProf).select().single();
+        data = res.data || newProf;
+      } else if (isAdminEmail && data.role !== 'admin') {
+        await db.from('profiles').update({ role: 'admin', is_vip: true }).eq('id', user.id);
+        data.role = 'admin';
+        data.is_vip = true;
+      }
+
+      userProfile = {
+        ...data,
+        points: data.points || 0,
+        completed: Array.isArray(data.completed_items) ? data.completed_items : [],
+        favorites: Array.isArray(data.favorites) ? data.favorites : []
+      };
+
+      if (userProfile.role === 'admin') {
+        document.getElementById('adminNavBtn').classList.remove('hidden');
+        loadAdminData();
       }
     }
 
-    // إدارة نافذة المصادقة
-    function openAuthModal(mode) {
-      authMode = mode;
-      document.getElementById('authModalTitle').textContent = mode === 'login' ? 'تسجيل الدخول' : 'إنشاء حساب تلميذ جديد';
-      document.getElementById('fullNameWrapper').classList.toggle('hidden', mode === 'login');
-      document.getElementById('authModal').classList.remove('hidden');
-    }
-    function closeAuthModal() {
-      document.getElementById('authModal').classList.add('hidden');
+    function updateUserUI() {
+      const pts = userProfile.points || 0;
+      document.getElementById('headerPoints').textContent = `${pts} XP`;
+
+      let level = 'مجتهد 🌱';
+      if (pts >= 300) level = 'نخبة A+ 🏆';
+      else if (pts >= 150) level = 'قنّاص البكالوريا 🎯';
+      else if (pts >= 60) level = 'باحث مثابر 🔥';
+      document.getElementById('levelTitle').textContent = `المستوى: ${level}`;
+
+      const pct = Math.min(100, Math.round((pts % 100) || (pts > 0 ? 100 : 5)));
+      document.getElementById('globalProgressBar').style.width = `${pct}%`;
+      document.getElementById('globalProgressText').textContent = `${pts} XP • ${level}`;
+
+      if (currentUser) {
+        document.getElementById('authCard').classList.add('hidden');
+        document.getElementById('profileCard').classList.remove('hidden');
+        const name = userProfile.full_name || currentUser.email.split('@')[0];
+        document.getElementById('userGreeting').textContent = name;
+        document.getElementById('profName').textContent = name;
+        document.getElementById('profEmail').textContent = currentUser.email;
+        document.getElementById('profPoints').textContent = `${pts} XP (${level})`;
+
+        const hasVip = userProfile.is_vip || userProfile.role === 'admin';
+        document.getElementById('profStatus').innerHTML = hasVip
+          ? '<span style="color:var(--success);font-weight:900;">مشترك VIP 👑 (مفعّل)</span>'
+          : '<span style="color:var(--muted);">حساب مجاني</span>';
+        if (hasVip) document.getElementById('headerVipBadge').classList.remove('hidden');
+      } else {
+        document.getElementById('authCard').classList.remove('hidden');
+        document.getElementById('profileCard').classList.add('hidden');
+        document.getElementById('userGreeting').textContent = 'زائر';
+        document.getElementById('headerVipBadge').classList.add('hidden');
+      }
     }
 
-    async function handleAuthSubmit(e) {
-      e.preventDefault();
+    async function handleSignUp() {
+      const full_name = document.getElementById('authName').value.trim();
       const email = document.getElementById('authEmail').value.trim();
       const password = document.getElementById('authPassword').value;
-      const fullName = document.getElementById('authFullName').value.trim();
-      const btn = document.getElementById('authSubmitBtn');
-      btn.disabled = true;
-      btn.textContent = 'جاري المعالجة...';
+      if (!email || !password) return showToast('يرجى إدخال البريد وكلمة السر');
 
-      try {
-        if (authMode === 'login') {
-          const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-          if (error) throw error;
-          showToast('مرحباً بعودتك! تم تسجيل الدخول بنجاح.');
-        } else {
-          const { error } = await supabaseClient.auth.signUp({
-            email,
-            password,
-            options: { data: { full_name: fullName } }
-          });
-          if (error) throw error;
-          showToast('تم إنشاء حسابك بنجاح!');
-        }
-        closeAuthModal();
-        await checkUserSession();
-      } catch (err) {
-        showToast(err.message || 'حدث خطأ أثناء العملية', true);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'متابعة';
+      const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: full_name || email.split('@')[0] } }
+      });
+
+      if (error) return showToast('خطأ: ' + error.message);
+      showToast('تم إنشاء الحساب بنجاح! مرحباً بك في BAC IN POCKET');
+      if (data.user) {
+        currentUser = data.user;
+        await loadOrCreateProfile(currentUser);
+        updateUserUI();
+        renderContents();
       }
+    }
+
+    async function handleLogin() {
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      if (!email || !password) return showToast('يرجى إدخال البريد وكلمة السر');
+
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      if (error) return showToast('بيانات الدخول غير صحيحة');
+
+      currentUser = data.user;
+      await loadOrCreateProfile(currentUser);
+      updateUserUI();
+      renderContents();
+      showToast('تم تسجيل الدخول بنجاح ✅');
     }
 
     async function handleLogout() {
-      await supabaseClient.auth.signOut();
+      await db.auth.signOut();
       currentUser = null;
-      currentProfile = null;
-      updateAuthUI();
-      switchTab('library');
-      showToast('تم تسجيل الخروج.');
-    }
-
-    async function checkUserSession() {
-      const { data: { user } } = await supabaseClient.auth.getUser();
-      currentUser = user;
-      if (user) {
-        const { data: profile } = await supabaseClient
-          .from('profiles')
-          .select('*')
-          .eq('id', user.id)
-          .single();
-        currentProfile = profile;
-      } else {
-        currentProfile = null;
-      }
-      updateAuthUI();
+      userProfile.is_vip = false;
+      userProfile.role = 'student';
+      document.getElementById('adminNavBtn').classList.add('hidden');
+      updateUserUI();
       renderContents();
+      switchTab('library');
+      showToast('تم تسجيل الخروج');
     }
 
-    function updateAuthUI() {
-      const headerArea = document.getElementById('authHeaderArea');
-      const adminTab = document.getElementById('tab-admin');
+    async function addPoints(amount, reason) {
+      userProfile.points = (userProfile.points || 0) + amount;
+      localStorage.setItem('bac_points', userProfile.points);
+      updateUserUI();
+      showToast(`+${amount} XP 🎉 ${reason}`);
 
       if (currentUser) {
-        const isAdmin = currentProfile?.role === 'admin' || currentUser.email === 'imedslimi910@gmail.com';
-        adminTab.classList.toggle('hidden', !isAdmin);
+        await db.from('profiles').update({
+          points: userProfile.points,
+          completed_items: userProfile.completed,
+          favorites: userProfile.favorites
+        }).eq('id', currentUser.id);
+      }
+    }
 
-        headerArea.innerHTML = `
-          <div class="flex items-center gap-2">
-            <span class="hidden sm:inline-block text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700">
-              ${isAdmin ? '👑 أدمن' : '🎓 تلميذ'} • ${currentUser.email.split('@')[0]}
-            </span>
-            <button onclick="handleLogout()" class="px-3.5 py-2 text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-xl transition">
-              خروج
-            </button>
+    // ==========================================
+    // 4. VIP ACTIVATION CODE
+    // ==========================================
+    async function redeemVipCode() {
+      if (!currentUser) {
+        showToast('يرجى تسجيل الدخول أو إنشاء حساب أولاً لتفعيل الكود');
+        return;
+      }
+      const code = document.getElementById('vipCodeInput').value.trim().toUpperCase();
+      if (!code) return showToast('أدخل كود التفعيل أولاً');
+
+      const { data, error } = await db.from('vip_codes').select('*').eq('code', code).single();
+      if (error || !data) return showToast('كود التفعيل غير صحيح');
+      if (data.is_used) return showToast('هذا الكود مستعمل مسبقاً');
+
+      const expires = new Date();
+      expires.setDate(expires.getDate() + (data.duration_days || 30));
+
+      await db.from('vip_codes').update({
+        is_used: true,
+        used_by: currentUser.id,
+        used_by_email: currentUser.email,
+        used_at: new Date().toISOString()
+      }).eq('code', code);
+
+      await db.from('profiles').update({
+        is_vip: true,
+        vip_expires_at: expires.toISOString()
+      }).eq('id', currentUser.id);
+
+      userProfile.is_vip = true;
+      document.getElementById('vipCodeInput').value = '';
+      updateUserUI();
+      renderContents();
+      showToast('مبروك! تم تفعيل اشتراك VIP بنجاح 👑');
+    }
+
+    // ==========================================
+    // 5. SUBJECTS & CONTENT LIBRARY
+    // ==========================================
+    function populateSubjectSelectors() {
+      ['roomSubjectSelect', 'admSubject'].forEach(id => {
+        const sel = document.getElementById(id);
+        sel.innerHTML = SUBJECTS.map(s => `<option value="${s.name}">${s.icon} ${s.name}</option>`).join('');
+      });
+    }
+
+    function renderSubjectsGrid() {
+      const grid = document.getElementById('subjectsGrid');
+      grid.innerHTML = SUBJECTS.map(sub => {
+        const subItems = allContents.filter(c => c.subject === sub.name);
+        const doneCount = subItems.filter(c => userProfile.completed.includes(String(c.id))).length;
+        const pct = subItems.length ? Math.round((doneCount / subItems.length) * 100) : 0;
+        const isSel = selectedSubject === sub.name ? 'selected' : '';
+
+        return `
+          <div class="subject-card ${isSel}" onclick="selectSubject('${sub.name}')">
+            <div class="subject-icon">${sub.icon}</div>
+            <div class="subject-name">${sub.name}</div>
+            <div style="font-size:11.5px;color:var(--muted);">${subItems.length} موارد</div>
+            <div class="progress-mini"><div class="progress-mini-fill" style="width:${pct}%"></div></div>
+            <div class="progress-label">الإنجاز: ${pct}%</div>
           </div>
         `;
-      } else {
-        adminTab.classList.add('hidden');
-        headerArea.innerHTML = `
-          <button onclick="openAuthModal('login')" class="px-4 py-2 text-sm font-bold text-emerald-700 hover:bg-emerald-50 rounded-xl transition">
-            دخول
-          </button>
-          <button onclick="openAuthModal('signup')" class="px-4 py-2 text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-sm transition">
-            حساب جديد
-          </button>
-        `;
-      }
+      }).join('');
     }
 
-    // جلب المواد والمحتويات
-    async function loadData() {
-      const { data: subjects } = await supabaseClient.from('subjects').select('*').order('created_at', { ascending: true });
-      allSubjects = subjects || [];
-      renderSubjects();
+    function selectSubject(subName) {
+      selectedSubject = subName;
+      document.getElementById('currentSubjectHeader').textContent =
+        subName === 'الكل' ? '📂 كل المحتويات التعليمية' : `📘 مادة: ${subName}`;
+      renderSubjectsGrid();
+      renderContents();
+document.getElementById('currentSubjectHeader')?.scrollIntoView({ behavior: 'smooth' });
 
-      const { data: contents } = await supabaseClient.from('contents').select('*').order('created_at', { ascending: false });
-      allContents = contents || [];
+}
+    function filterByType(type, btn) {
+      selectedType = type;
+      document.querySelectorAll('#typeFilters .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
       renderContents();
     }
 
-    function renderSubjects() {
-      const bar = document.getElementById('subjectsBar');
-      const select = document.getElementById('contentSubjectSelect');
-
-      let chipsHtml = `
-        <button onclick="selectSubject('all')" class="px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition ${selectedSubjectId === 'all' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
-          الكل
-        </button>
-      `;
-
-      let optionsHtml = '';
-      allSubjects.forEach(sub => {
-        const active = selectedSubjectId === sub.id;
-        chipsHtml += `
-          <button onclick="selectSubject('${sub.id}')" class="px-4 py-2 rounded-xl text-xs font-bold shrink-0 transition ${active ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
-            ${sub.name}
-          </button>
-        `;
-        optionsHtml += `<option value="${sub.id}">${sub.name}</option>`;
-      });
-
-      bar.innerHTML = chipsHtml;
-      if (select) {
-        select.innerHTML = optionsHtml || '<option value="">أضف مادة أولاً من القائمة الجانبية</option>';
+    async function fetchContents() {
+      const { data, error } = await db.from('contents').select('*').order('created_at', { ascending: false });
+      if (error) {
+        console.error(error);
+        document.getElementById('contentsList').innerHTML = '<p>تعذّر تحميل المحتوى، تحقق من الاتصال.</p>';
+        return;
       }
-    }
-
-    function selectSubject(id) {
-      selectedSubjectId = id;
-      renderSubjects();
+      allContents = data || [];
+      renderSubjectsGrid();
       renderContents();
+      renderAdminContents();
     }
 
     function renderContents() {
-      const grid = document.getElementById('contentsGrid');
-      const search = document.getElementById('searchInput').value.toLowerCase();
-      const typeFilter = document.getElementById('typeFilter').value;
-      const isAdmin = currentProfile?.role === 'admin' || currentUser?.email === 'imedslimi910@gmail.com';
-      const isPro = isAdmin || currentProfile?.plan === 'pro';
+      const container = document.getElementById('contentsList');
+      let list = [...allContents];
 
-      const filtered = allContents.filter(item => {
-        const matchSub = selectedSubjectId === 'all' || item.subject_id === selectedSubjectId;
-        const matchType = typeFilter === 'all' || (item.type || 'lesson') === typeFilter;
-        const matchSearch = (item.title || '').toLowerCase().includes(search) || (item.description || item.body || '').toLowerCase().includes(search);
-        return matchSub && matchType && matchSearch;
-      });
+      if (selectedSubject !== 'الكل') {
+        list = list.filter(item => item.subject === selectedSubject);
+      }
+      if (selectedType === 'المفضلة') {
+        list = list.filter(item => userProfile.favorites.includes(String(item.id)));
+      } else if (selectedType !== 'الكل') {
+        list = list.filter(item => (item.type || item.format) === selectedType);
+      }
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white border border-dashed border-slate-300 rounded-3xl p-12 text-center space-y-2">
-            <p class="text-lg font-black text-slate-700">لا توجد دروس منشورة في هذا القسم حالياً</p>
-            <p class="text-xs text-slate-500">يمكن للأدمن إضافة المواد والدروس وملفات PDF مباشرة من لوحة التحكم.</p>
-          </div>
-        `;
+      if (!list.length) {
+        container.innerHTML = '<p style="color:var(--muted);padding:12px;">لا يوجد محتوى في هذا القسم حالياً.</p>';
         return;
       }
 
-      const typeLabels = { lesson: 'درس / ملخص', exam: 'فرض / بكالوريا', method: 'منهجية' };
+      const canAccessVip = userProfile.is_vip || userProfile.role === 'admin';
 
-      grid.innerHTML = filtered.map(item => {
-        const subjectObj = allSubjects.find(s => s.id === item.subject_id);
-        const subjectName = subjectObj ? subjectObj.name : 'بكالوريا آداب';
-        const locked = item.is_pro && !isPro;
+      container.innerHTML = list.map(item => {
+        const idStr = String(item.id);
+        const isVipItem = item.access_level === 'vip';
+        const locked = isVipItem && !canAccessVip;
+        const isDone = userProfile.completed.includes(idStr);
+        const isFav = userProfile.favorites.includes(idStr);
+        const typeLabel = item.type || item.format || 'درس';
 
         return `
-          <div class="bg-white rounded-3xl border border-slate-200 p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition space-y-4">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700">
-                  ${subjectName}
-                </span>
-                <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg ${item.is_pro ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">
-                  ${item.is_pro ? '⭐ Pro' : (typeLabels[item.type] || 'درس')}
-                </span>
+          <div class="content-item">
+            <div>
+              <div class="badge-row">
+                <span class="type-badge">${item.subject} • ${typeLabel}</span>
+                <span class="access-badge ${isVipItem ? 'vip' : 'free'}">${isVipItem ? 'VIP 👑' : 'مجاني'}</span>
               </div>
-              <h4 class="font-black text-base text-slate-900 leading-snug">${item.title}</h4>
-              <p class="text-xs text-slate-500 line-clamp-3 leading-relaxed">
-                ${item.description || item.body || 'اضغط لفتح المحتوى أو تحميل الملف المرفق.'}
-              </p>
+              <h4 class="content-title" style="margin-top:8px;">${item.title}</h4>
+              <p class="content-desc">${item.description || (item.body_text ? item.body_text.slice(0, 90) + '...' : 'مورد تعليمي جاهز للمراجعة')}</p>
             </div>
 
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-              <button onclick="openContentReader('${item.id}')" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold ${locked ? 'bg-amber-500 text-slate-900' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} transition">
-                ${locked ? '🔒 محتوى Pro' : '📖 فتح المحتوى'}
+            <div class="content-actions">
+              ${locked
+                ? `<button class="btn btn-orange" onclick="switchTab('account')">🔒 اشترك لفتح المحتوى</button>`
+                : `<button class="btn btn-primary" onclick="openContent('${idStr}')">👁️ فتح ومراجعة</button>`
+              }
+              <button class="btn btn-outline ${isDone ? 'done' : ''}" onclick="toggleComplete('${idStr}')">
+                ${isDone ? '✅ أُنجز' : '☑️ أتممت'}
               </button>
-              ${isAdmin ? `
-                <button onclick="deleteContent('${item.id}')" title="حذف" class="p-2.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold">
-                  🗑️
-                </button>
-              ` : ''}
+              <button class="btn btn-outline" onclick="toggleFavorite('${idStr}')">${isFav ? '⭐' : '☆'}</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function openContentReader(id) {
-      const item = allContents.find(c => c.id === id);
+    function openContent(idStr) {
+      const item = allContents.find(c => String(c.id) === idStr);
       if (!item) return;
 
-      const isAdmin = currentProfile?.role === 'admin' || currentUser?.email === 'imedslimi910@gmail.com';
-      const isPro = isAdmin || currentProfile?.plan === 'pro';
+      document.getElementById('modalTitle').textContent = `${item.subject} — ${item.title}`;
+      const body = document.getElementById('modalBody');
+      const url = item.file_url || item.url || '';
+      const type = (item.type || item.format || '').toUpperCase();
 
-      if (item.is_pro && !isPro) {
-        showToast('هذا المحتوى مخصص لحسابات Pro. تواصل مع إدارة المنصة للتفعيل.', true);
-        return;
-      }
-
-      const subjectObj = allSubjects.find(s => s.id === item.subject_id);
-      document.getElementById('modalBadge').textContent = subjectObj ? subjectObj.name : 'بكالوريا آداب';
-      document.getElementById('modalTitle').textContent = item.title;
-      document.getElementById('modalBody').textContent = item.description || item.body || 'يمكنك معاينة أو تحميل الملف المرفق أدناه.';
-
-      const footer = document.getElementById('modalFooter');
-      if (item.file_url) {
-        footer.innerHTML = `
-          <a href="${item.file_url}" target="_blank" rel="noopener" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs shadow">
-            📥 فتح / تحميل ملف PDF
-          </a>
-        `;
+      if (type === 'فيديوات' || url.match(/\.(mp4|webm|ogg)$/i)) {
+        body.innerHTML = `<video controls autoplay style="width:100%;border-radius:12px;max-height:65vh;" src="${url}"></video>`;
+      } else if (type === 'PDF' || url.match(/\.pdf$/i)) {
+        body.innerHTML = `
+          <iframe class="viewer-frame" src="${url}"></iframe>
+          <div style="margin-top:10px;text-align:left;">
+            <a href="${url}" target="_blank" class="btn btn-orange">⬇️ فتح / تحميل ملف PDF</a>
+          </div>`;
+      } else if (type === 'HTML' || url.match(/\.html?$/i)) {
+        body.innerHTML = `<iframe class="viewer-frame" src="${url}"></iframe>`;
+      } else if (item.body_text) {
+        body.innerHTML = `<div class="text-reader">${item.body_text}</div>`;
+      } else if (url) {
+        body.innerHTML = `<iframe class="viewer-frame" src="${url}"></iframe>`;
       } else {
-        footer.innerHTML = `
-          <button onclick="closeReaderModal()" class="px-5 py-2.5 bg-slate-200 text-slate-800 font-bold rounded-xl text-xs">
-            إغلاق
-          </button>
-        `;
+        body.innerHTML = `<p>لا يوجد محتوى مرفق للعرض.</p>`;
       }
 
-      document.getElementById('readerModal').classList.remove('hidden');
+      document.getElementById('viewerModal').classList.add('open');
     }
 
-    function closeReaderModal() {
-      document.getElementById('readerModal').classList.add('hidden');
+    function closeModal() {
+      document.getElementById('viewerModal').classList.remove('open');
+      document.getElementById('modalBody').innerHTML = '';
     }
 
-    // وظائف الأدمن: إضافة مادة
-    async function handleAddSubject(e) {
-      e.preventDefault();
-      const name = document.getElementById('newSubjectName').value.trim();
-      const coef = parseInt(document.getElementById('newSubjectCoef').value, 10) || 1;
-      if (!name) return;
+    async function toggleComplete(idStr) {
+      const idx = userProfile.completed.indexOf(idStr);
+      if (idx === -1) {
+        userProfile.completed.push(idStr);
+        localStorage.setItem('bac_completed', JSON.stringify(userProfile.completed));
+        await addPoints(10, 'إتمام مراجعة مورد!');
+      } else {
+        userProfile.completed.splice(idx, 1);
+        localStorage.setItem('bac_completed', JSON.stringify(userProfile.completed));
+      }
+      renderSubjectsGrid();
+      renderContents();
+    }
 
-      const { error } = await supabaseClient.from('subjects').insert([{ name, coefficient: coef }]);
-      if (error) {
-        showToast('خطأ في إضافة المادة: ' + error.message, true);
+    async function toggleFavorite(idStr) {
+      const idx = userProfile.favorites.indexOf(idStr);
+      if (idx === -1) {
+        userProfile.favorites.push(idStr);
+        showToast('أُضيف إلى مفضلة ليلة الامتحان ⭐');
+      } else {
+        userProfile.favorites.splice(idx, 1);
+      }
+      localStorage.setItem('bac_favorites', JSON.stringify(userProfile.favorites));
+      renderContents();
+      if (currentUser) {
+        await db.from('profiles').update({ favorites: userProfile.favorites }).eq('id', currentUser.id);
+      }
+    }
+
+    // ==========================================
+    // 6. VIRTUAL STUDY ROOM (POMODORO & GOALS)
+    // ==========================================
+    let timerSeconds = 25 * 60;
+    let initialSeconds = 25 * 60;
+    let timerInterval = null;
+
+    function setTimerMinutes(mins, btn) {
+      pauseTimer();
+      initialSeconds = mins * 60;
+      timerSeconds = initialSeconds;
+      updateTimerDisplay();
+      document.querySelectorAll('#sec-studyroom .chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(async () => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          pauseTimer();
+          await addPoints(20, 'أتممت جلسة تركيز كاملة في قاعة المراجعة!');
+          resetTimer();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerSeconds = initialSeconds;
+      updateTimerDisplay();
+    }
+
+    let todos = JSON.parse(localStorage.getItem('bac_todos') || '[]');
+    function renderTodos() {
+      const list = document.getElementById('todoList');
+      list.innerHTML = todos.map((t, i) => `
+        <div class="todo-item ${t.done ? 'checked' : ''}">
+          <span onclick="toggleTodo(${i})" style="cursor:pointer;">${t.done ? '✅' : '⬜'} ${t.text}</span>
+          <button class="btn btn-danger" style="padding:3px 8px;font-size:11px;" onclick="deleteTodo(${i})">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function addTodo() {
+      const inp = document.getElementById('todoInput');
+      if (!inp.value.trim()) return;
+      todos.push({ text: inp.value.trim(), done: false });
+      inp.value = '';
+      localStorage.setItem('bac_todos', JSON.stringify(todos));
+      renderTodos();
+    }
+
+    async function toggleTodo(i) {
+      todos[i].done = !todos[i].done;
+      localStorage.setItem('bac_todos', JSON.stringify(todos));
+      renderTodos();
+      if (todos[i].done) await addPoints(5, 'إنجاز هدف مراجعة!');
+    }
+
+    function deleteTodo(i) {
+      todos.splice(i, 1);
+      localStorage.setItem('bac_todos', JSON.stringify(todos));
+      renderTodos();
+    }
+
+    function saveNotes() {
+      localStorage.setItem('bac_notes', document.getElementById('quickNotes').value);
+    }
+
+    function loadRoomResources() {
+      const sub = document.getElementById('roomSubjectSelect').value;
+      document.getElementById('roomResTitle').textContent = `📚 موارد مادة ${sub} داخل القاعة`;
+      const items = allContents.filter(c => c.subject === sub);
+      const grid = document.getElementById('roomResourcesGrid');
+      if (!items.length) {
+        grid.innerHTML = '<p style="color:var(--muted);">لا توجد موارد مضافة لهذه المادة بعد.</p>';
         return;
       }
-      document.getElementById('newSubjectName').value = '';
-      showToast('تمت إضافة المادة بنجاح!');
-      await loadData();
+      const canAccessVip = userProfile.is_vip || userProfile.role === 'admin';
+      grid.innerHTML = items.map(item => {
+        const locked = item.access_level === 'vip' && !canAccessVip;
+        return `
+          <div class="content-item">
+            <div>
+              <span class="type-badge">${item.type || 'درس'}</span>
+              <h4 class="content-title" style="margin-top:6px;">${item.title}</h4>
+            </div>
+            ${locked
+              ? `<button class="btn btn-orange" onclick="switchTab('account')">🔒 VIP</button>`
+              : `<button class="btn btn-primary" onclick="openContent('${item.id}')">فتح الآن</button>`
+            }
+          </div>
+        `;
+      }).join('');
     }
 
-    // وظائف الأدمن: نشر درس ورفع ملف
-    async function handleAddContent(e) {
-      e.preventDefault();
+    // ==========================================
+    // 7. BAC AVERAGE CALCULATOR
+    // ==========================================
+    function renderCalculator() {
+      const box = document.getElementById('calcInputs');
+      box.innerHTML = SUBJECTS.map((s, idx) => `
+        <div class="calc-row">
+          <span style="font-weight:800;">${s.icon} ${s.name}</span>
+          <span style="font-size:12px;color:var(--muted);">الضارب: ${s.coeff}</span>
+          <input type="number" id="note_${idx}" min="0" max="20" step="0.25" placeholder="العدد / 20" />
+        </div>
+      `).join('');
+    }
+
+    function calculateBac() {
+      let total = 0, coeffs = 0;
+      SUBJECTS.forEach((s, idx) => {
+        const val = parseFloat(document.getElementById(`note_${idx}`).value);
+        if (!isNaN(val)) {
+          total += val * s.coeff;
+          coeffs += s.coeff;
+        }
+      });
+      if (!coeffs) return showToast('أدخل عدداً واحداً على الأقل');
+      const avg = (total / coeffs).toFixed(2);
+      const res = document.getElementById('avgResultBox');
+      res.classList.remove('hidden');
+      res.innerHTML = `المعدل التقديري: <span style="color:#FFD166;">${avg} / 20</span> ${avg >= 10 ? '🎉 ناجح بإذن الله!' : '💪 واصل المراجعة لرفعه!'}`;
+    }
+
+    // ==========================================
+    // 8. ADMIN PANEL (FILE UPLOAD + VIP CODES)
+    // ==========================================
+    async function publishContent() {
+      const title = document.getElementById('admTitle').value.trim();
+      const subject = document.getElementById('admSubject').value;
+      const type = document.getElementById('admType').value;
+      const access_level = document.getElementById('admAccess').value;
+      const body_text = document.getElementById('admBodyText').value.trim();
+      let file_url = document.getElementById('admUrl').value.trim();
+      const fileInput = document.getElementById('admFile');
+
+      if (!title) return showToast('يرجى كتابة عنوان المحتوى');
+
       const btn = document.getElementById('publishBtn');
       btn.disabled = true;
-      btn.textContent = 'جاري الرفع والنشر...';
+      btn.textContent = '⏳ جاري الرفع والنشر...';
 
       try {
-        const subject_id = document.getElementById('contentSubjectSelect').value;
-        const type = document.getElementById('contentTypeSelect').value;
-        const title = document.getElementById('contentTitle').value.trim();
-        const description = document.getElementById('contentBody').value.trim();
-        const is_pro = document.getElementById('contentIsPro').checked;
-        const fileInput = document.getElementById('contentFile');
-
-        let file_url = null;
         if (fileInput.files && fileInput.files[0]) {
           const file = fileInput.files[0];
           const cleanName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-          const { error: uploadError } = await supabaseClient.storage
-            .from('bac-content')
-            .upload(cleanName, file);
+          const { error: upErr } = await db.storage.from('bac-files').upload(cleanName, file);
+          if (upErr) throw upErr;
 
-          if (uploadError) throw uploadError;
-
-          const { data: publicData } = supabaseClient.storage
-            .from('bac-content')
-            .getPublicUrl(cleanName);
-          file_url = publicData.publicUrl;
+          const { data: pubData } = db.storage.from('bac-files').getPublicUrl(cleanName);
+          file_url = pubData.publicUrl;
         }
 
-        const { error: insertError } = await supabaseClient.from('contents').insert([{
-          subject_id: subject_id || null,
+        const payload = {
           title,
-          description,
+          subject,
           type,
-          file_url,
-          is_pro
-        }]);
+          access_level,
+          body_text: body_text || null,
+          file_url: file_url || null,
+          description: body_text ? body_text.slice(0, 120) : `مورد ${type} في مادة ${subject}`
+        };
 
-        if (insertError) throw insertError;
+        const { error: insErr } = await db.from('contents').insert(payload);
+        if (insErr) throw insErr;
 
-        document.getElementById('addContentForm').reset();
-        showToast('تم نشر المحتوى بنجاح في المنصة!');
-        await loadData();
-        switchTab('library');
+        document.getElementById('admTitle').value = '';
+        document.getElementById('admBodyText').value = '';
+        document.getElementById('admUrl').value = '';
+        fileInput.value = '';
+        showToast('تم نشر المحتوى بنجاح 🚀');
+        await fetchContents();
       } catch (err) {
-        showToast('حدث خطأ: ' + err.message, true);
+        console.error(err);
+        showToast('حدث خطأ أثناء الرفع: ' + (err.message || 'تحقق من الإعدادات'));
       } finally {
         btn.disabled = false;
-        btn.textContent = 'نشر المحتوى في المنصة';
+        btn.textContent = '📤 نشر المحتوى الآن';
       }
     }
 
     async function deleteContent(id) {
-      if (!confirm('هل تريد حذف هذا المحتوى نهائياً؟')) return;
-      const { error } = await supabaseClient.from('contents').delete().eq('id', id);
-      if (error) {
-        showToast('تعذر الحذف: ' + error.message, true);
-        return;
-      }
-      showToast('تم حذف المحتوى.');
-      await loadData();
+      await db.from('contents').delete().eq('id', id);
+      showToast('تم حذف المحتوى');
+      await fetchContents();
     }
 
-    // حاسبة معدل البكالوريا
-    function calculateBacScore() {
-      const inputs = document.querySelectorAll('.grade-input');
-      let totalPoints = 0;
-      let totalCoef = 0;
-
-      inputs.forEach(inp => {
-        const val = parseFloat(inp.value);
-        const coef = parseFloat(inp.dataset.coef);
-        if (!isNaN(val)) {
-          totalPoints += val * coef;
-          totalCoef += coef;
-        }
-      });
-
-      if (totalCoef === 0) {
-        showToast('أدخل عدداً واحداً على الأقل لحساب المعدل.', true);
-        return;
-      }
-
-      const avg = (totalPoints / totalCoef).toFixed(2);
-      document.getElementById('scoreValue').textContent = `${avg} / 20`;
-
-      let mention = '';
-      if (avg >= 16) mention = 'ملاحظة: حسن جداً 🎉';
-      else if (avg >= 14) mention = 'ملاحظة: حسن 👏';
-      else if (avg >= 12) mention = 'ملاحظة: قريب من الحسن 👍';
-      else if (avg >= 10) mention = 'ملاحظة: متوسط (ناجح) ✅';
-      else mention = 'دون المعدل — واصل المراجعة 💪';
-
-      document.getElementById('scoreMention').textContent = mention;
-      document.getElementById('calcResult').classList.remove('hidden');
+    function renderAdminContents() {
+      const box = document.getElementById('adminContentsList');
+      if (!box) return;
+      box.innerHTML = allContents.map(c => `
+        <div class="todo-item">
+          <span><strong>[${c.subject}]</strong> ${c.title} (${c.type || ''}) — ${c.access_level === 'vip' ? 'VIP 👑' : 'مجاني'}</span>
+          <button class="btn btn-danger" style="padding:4px 10px;font-size:12px;" onclick="deleteContent('${c.id}')">حذف</button>
+        </div>
+      `).join('');
     }
 
-    // التشغيل الأولي
-    (async function init() {
-      await checkUserSession();
-      await loadData();
-    })();
+    async function loadAdminData() {
+      const { data: codes } = await db.from('vip_codes').select('*').order('created_at', { ascending: false });
+      const codesBox = document.getElementById('vipCodesList');
+      codesBox.innerHTML = (codes || []).map(c => `
+        <div class="todo-item">
+          <span style="font-family:monospace;font-weight:900;">${c.code} (${c.duration_days}ي)</span>
+          <span style="font-size:12px;color:${c.is_used ? 'var(--danger)' : 'var(--success)'};">
+            ${c.is_used ? 'مستعمل (' + (c.used_by_email || '') + ')' : 'جاهز للإرسال ✅'}
+          </span>
+        </div>
+      `).join('');
+
+      const { data: profs } = await db.from('profiles').select('*').order('created_at', { ascending: false });
+      const stBox = document.getElementById('studentsList');
+      stBox.innerHTML = (profs || []).map(p => `
+        <div class="todo-item">
+          <span>${p.full_name || p.email} (${p.points || 0} XP)</span>
+          <button class="btn ${p.is_vip ? 'btn-danger' : 'btn-orange'}" style="padding:4px 9px;font-size:11px;"
+            onclick="toggleStudentVip('${p.id}', ${!p.is_vip})">
+            ${p.is_vip ? 'إلغاء VIP' : 'تفعيل VIP'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function generateVipCode() {
+      const days = Number(document.getElementById('codeDuration').value);
+      const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+      const code = `BAC-${rand}-VIP`;
+      await db.from('vip_codes').insert({ code, duration_days: days });
+      showToast(`تم توليد الكود: ${code}`);
+      loadAdminData();
+    }
+
+    async function toggleStudentVip(userId, newState) {
+      await db.from('profiles').update({ is_vip: newState }).eq('id', userId);
+      showToast('تم تحديث حالة اشتراك التلميذ');
+      loadAdminData();
+    }
   </script>
 </body>
 </html>
