@@ -1,0 +1,2805 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAC IN POCKET | نجاحك في جيبك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --blue: #1E6FA8;
+      --blue-dark: #155380;
+      --blue-light: #EBF4FB;
+      --orange: #F58220;
+      --orange-dark: #D96B0E;
+      --orange-light: #FFF3E8;
+      --bg: #F4F7FA;
+      --card: #FFFFFF;
+      --text: #1B2A38;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --success: #16A34A;
+      --danger: #DC2626;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(30, 111, 168, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    html, body { background: var(--bg); color: var(--text); padding-bottom: 90px; overflow-x: hidden; max-width: 100%; }
+
+    header {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 100%);
+      color: #fff;
+      padding: 16px 20px 22px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 8px 24px rgba(21, 83, 128, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-top {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 50px; height: 50px; border-radius: 14px;
+      background: #fff; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      border: 2px solid var(--orange);
+      position: relative;
+    }
+    .brand-logo .aplus { font-weight: 900; font-size: 17px; color: var(--orange); line-height: 1; }
+    .brand-logo .bac-mini { font-weight: 900; font-size: 11px; color: var(--blue); line-height: 1.1; }
+    .brand-text h1 { font-size: 20px; font-weight: 900; letter-spacing: 0.5px; }
+    .brand-text h1 span { color: var(--orange); }
+    .brand-text p { font-size: 12px; color: #DCEBFA; font-weight: 600; }
+
+    .user-pill {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: rgba(255,255,255,0.14);
+      padding: 6px 12px; border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .xp-badge {
+      background: var(--orange); color: #fff;
+      padding: 3px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 800;
+    }
+    .vip-tag {
+      background: #FFD166; color: #1B2A38;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 900;
+    }
+
+    .nav-wrap { max-width: 1100px; margin: 14px auto 0; overflow-x: auto; }
+    .nav-tabs { display: flex; gap: 8px; min-width: max-content; }
+    .nav-btn {
+      background: rgba(255,255,255,0.12); color: #fff;
+      border: none; padding: 8px 16px; border-radius: 12px;
+      font-weight: 700; font-size: 13px; cursor: pointer;
+      transition: 0.2s; display: flex; align-items: center; gap: 6px;
+    }
+    .nav-btn.active { background: var(--orange); color: #fff; box-shadow: 0 4px 12px rgba(245, 130, 32, 0.35); }
+    .nav-btn:hover:not(.active) { background: rgba(255,255,255,0.22); }
+
+    .container { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-banner {
+      background: linear-gradient(120deg, #fff 0%, var(--blue-light) 100%);
+      border: 1px solid #D5E7F7;
+      border-right: 6px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+    .hero-quote h3 { color: var(--blue-dark); font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .hero-quote p { color: var(--text); font-size: 13.5px; line-height: 1.6; }
+    .countdown-box {
+      background: var(--blue); color: #fff;
+      padding: 12px 18px; border-radius: 14px; text-align: center;
+      min-width: 145px; border-bottom: 4px solid var(--orange);
+    }
+    .countdown-box .days { font-size: 26px; font-weight: 900; color: #FFD166; line-height: 1.1; }
+    .countdown-box span { font-size: 12px; font-weight: 700; display: block; }
+    .countdown-box small { font-size: 10.5px; color: #DCEBFA; display: block; margin-top: 2px; }
+
+    .quick-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px; margin-bottom: 22px;
+    }
+    .card {
+      background: var(--card); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow); border: 1px solid var(--border);
+    }
+    .card-title {
+      font-size: 16px; font-weight: 800; color: var(--blue-dark);
+      margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .mood-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mood-btn {
+      background: var(--orange-light); color: var(--orange-dark);
+      border: 1px solid #FAD3B0; padding: 6px 12px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .mood-btn:hover { background: var(--orange); color: #fff; }
+    .mood-reply { margin-top: 10px; font-size: 13px; color: var(--blue-dark); font-weight: 600; background: var(--blue-light); padding: 10px; border-radius: 10px; display: none; }
+
+    .resume-card {
+      background: linear-gradient(120deg, #FFF8F1 0%, #FFFFFF 100%);
+      border: 1.5px solid #FAD3B0;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .library-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .subject-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      box-shadow: var(--shadow);
+      transition: 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .subject-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-3px);
+    }
+    .subject-card.expanded {
+      grid-column: 1 / -1;
+      text-align: right;
+      cursor: default;
+      transform: none;
+      border-color: var(--orange);
+      padding: 18px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F9FCFF 100%);
+    }
+    .subject-icon {
+      width: 52px; height: 52px; margin: 0 auto 10px;
+      border-radius: 14px;
+      background: var(--blue-light); color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 900;
+    }
+    .subject-card.expanded .subject-icon {
+      margin: 0;
+      width: 44px; height: 44px; font-size: 20px;
+      background: var(--orange); color: #fff;
+    }
+    .subject-name { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .progress-mini { height: 6px; background: #E2E8F0; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .progress-mini-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--orange)); width: 0%; transition: 0.3s; }
+    .progress-label { font-size: 11px; color: var(--muted); margin-top: 4px; font-weight: 700; }
+
+    .inside-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .inside-subject-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .inside-nav-trail {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      background: var(--blue-light);
+      padding: 6px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .chapter-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: right;
+    }
+    .chapter-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-2px);
+    }
+    .chapter-title { font-size: 14px; font-weight: 800; color: var(--text); }
+    .chapter-meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .chapter-vip-pill {
+      background: var(--orange-light);
+      color: var(--orange-dark);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+    .chapter-free-pill {
+      background: #DCFCE7;
+      color: #166534;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .subtypes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .subtype-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .subtype-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+    .subtype-card.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .subtype-card.active .subtype-sub { color: #E2EFFA; }
+    .subtype-name { font-size: 13.5px; font-weight: 900; }
+    .subtype-sub { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    .inside-items-area {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .bottom-widgets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 6px;
+    }
+    .challenge-answer {
+      margin-top: 10px;
+      background: var(--blue-light);
+      color: var(--blue-dark);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+    .quick-actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .app-footer {
+      text-align: center;
+      margin-top: 18px;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .contents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 14px; }
+    .content-item {
+      background: #fff; border-radius: var(--radius); padding: 15px;
+      border: 1px solid var(--border); box-shadow: 0 3px 12px rgba(30, 111, 168, 0.06);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .badge-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .type-badge {
+      background: var(--blue-light); color: var(--blue-dark);
+      padding: 3px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 800;
+    }
+    .access-badge.free { background: #DCFCE7; color: #166534; padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; }
+    .access-badge.vip { background: var(--orange-light); color: var(--orange-dark); padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; }
+    .content-title { font-size: 15.5px; font-weight: 800; color: var(--text); }
+    .content-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+    .content-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      border: none; border-radius: 11px; padding: 9px 14px;
+      font-weight: 800; font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-orange:hover { background: var(--orange-dark); }
+    .btn-outline { background: #fff; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-outline.done { background: #DCFCE7; border-color: #16A34A; color: #166534; }
+    .btn-danger { background: #FEE2E2; color: var(--danger); }
+
+    .chip {
+      background: #fff; border: 1.5px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 6px; color: var(--text); }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      border: 1.5px solid var(--border); font-size: 14px; background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
+
+    .code-gen-box {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .code-gen-box select { flex: 1 1 170px; }
+    .code-gen-box .custom-days-wrap { flex: 1 1 140px; }
+    .code-gen-box button { flex-shrink: 0; }
+
+    .generated-code-banner {
+      background: var(--orange-light);
+      border: 1.5px solid var(--orange);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .generated-code-value {
+      font-family: monospace;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--blue-dark);
+      background: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px dashed var(--blue);
+      user-select: all;
+    }
+    .code-row-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .study-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .timer-display {
+      font-size: 54px; font-weight: 900; text-align: center;
+      color: var(--blue-dark); margin: 16px 0;
+      background: var(--blue-light); border-radius: 18px; padding: 18px;
+      border: 2px dashed var(--orange);
+    }
+    .todo-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 9px 12px; background: var(--bg); border-radius: 10px; margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .todo-item.checked span { text-decoration: line-through; color: var(--muted); }
+
+    .calc-row {
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px;
+      align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .avg-result {
+      margin-top: 16px; padding: 16px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      color: #fff; text-align: center; font-size: 20px; font-weight: 900;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+      display: none; align-items: center; justify-content: center;
+      padding: 12px; z-index: 100; width: 100%; max-width: 100vw; overflow-x: hidden;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 20px; width: 100%; max-width: 960px;
+      max-height: 92vh; overflow-y: auto; overflow-x: hidden; padding: 16px; position: relative;
+    }
+    .viewer-frame { width: 100%; max-width: 100%; height: 76vh; border: 1px solid var(--border); border-radius: 12px; background: #fff; display: block; }
+    .text-reader {
+      background: #F8FAFC; padding: 18px; border-radius: 12px;
+      line-height: 1.9; font-size: 16px; white-space: pre-wrap; border: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .hero-banner { grid-template-columns: 1fr; text-align: center; }
+      .modal-backdrop { padding: 0; align-items: stretch; }
+      .modal-box { border-radius: 0; max-height: 100vh; height: 100vh; padding: 10px; }
+      .viewer-frame { height: calc(100vh - 68px); border-radius: 8px; }
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--text); color: #fff; padding: 11px 20px;
+      border-radius: 999px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 200; display: none;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-logo">
+          <span class="aplus">A+</span>
+          <span class="bac-mini">BAC</span>
+        </div>
+        <div class="brand-text">
+          <h1>BAC IN <span>POCKET</span></h1>
+          <p>نجاحك في جيبك • رفيقك للتميّز في البكالوريا</p>
+        </div>
+      </div>
+
+      <div class="user-pill" id="headerUserStatus">
+        <span id="userGreeting" style="font-size:13px;font-weight:700;">زائر</span>
+        <span class="xp-badge" id="headerPoints">0 XP</span>
+        <span class="vip-tag hidden" id="headerVipBadge">VIP 👑</span>
+        <button class="btn btn-outline hidden" id="studentPreviewBtn" style="padding:5px 11px;font-size:12px;color:#1B2A38;" onclick="toggleStudentPreview()">👁️ معاينة كتلميذ</button>
+        <button class="btn btn-orange" style="padding:5px 11px;font-size:12px;" onclick="switchTab('account')">حسابي</button>
+      </div>
+    </div>
+
+    <div class="nav-wrap">
+      <div class="nav-tabs">
+        <button class="nav-btn active" data-tab="library" onclick="switchTab('library')">📚 المكتبة والمواد</button>
+        <button class="nav-btn" data-tab="studyroom" onclick="switchTab('studyroom')">⏱️ قاعة المراجعة</button>
+        <button class="nav-btn" data-tab="calculator" onclick="switchTab('calculator')">🧮 حاسبة المعدل</button>
+        <button class="nav-btn" data-tab="account" onclick="switchTab('account')">👤 الحساب والاشتراك</button>
+        <button class="nav-btn hidden" id="adminNavBtn" data-tab="admin" onclick="switchTab('admin')">⚙️ إدارة التطبيق</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- 1. LIBRARY & SUBJECTS -->
+    <section id="sec-library" class="section active">
+      <div id="homeTopWidgets">
+        <div class="hero-banner">
+          <div class="hero-quote">
+            <h3>💡 نصيحة اليوم للبكالوريا</h3>
+            <p id="dailyQuoteText">الفلسفة ليست حفظاً للأقوال، بل قدرة على بناء إشكالية ومناقشتها بحجج متماسكة. خصّص اليوم 30 دقيقة لتحليل نص!</p>
+          </div>
+          <div class="countdown-box">
+            <div class="days" id="bacCountdown">--</div>
+            <span>يوماً على البكالوريا</span>
+            <small>2 جوان 2027 • 08:00</small>
+          </div>
+        </div>
+
+        <div class="quick-bar">
+          <div class="card">
+            <div class="card-title">
+              <span>🔥 طاقتك وتحفيزك الآن</span>
+              <span style="font-size:12px;color:var(--orange);" id="levelTitle">المستوى: مجتهد</span>
+            </div>
+            <div class="mood-btns">
+              <button class="mood-btn" onclick="boostMood('tired')">😴 فاقد التركيز</button>
+              <button class="mood-btn" onclick="boostMood('stressed')">😰 متوتر من الفروض</button>
+              <button class="mood-btn" onclick="boostMood('ready')">🚀 جاهز للانطلاق</button>
+            </div>
+            <div class="mood-reply" id="moodReply"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>🎯 رصيد الإنجاز والنقاط</span>
+              <span style="font-size:12px;color:var(--blue);" id="streakDisplay">🔥 1 يوم متتالي</span>
+            </div>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">أتمم مراجعة الدروس أو جلسات قاعة المراجعة لربح نقاط XP والارتقاء إلى رتبة <strong>نخبة A+</strong>.</p>
+            <div class="progress-mini"><div class="progress-mini-fill" id="globalProgressBar" style="width:15%;"></div></div>
+            <div class="progress-label" id="globalProgressText">0 XP • واصل التقدّم!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="resume-card hidden" id="lastReviewedCard">
+        <div>
+          <div style="font-size:12px;font-weight:800;color:var(--orange-dark);">⏳ آخر مورد راجعته</div>
+          <div id="lastReviewedTitle" style="font-size:14.5px;font-weight:900;color:var(--text);margin-top:2px;"></div>
+          <div id="lastReviewedMeta" style="font-size:12px;color:var(--muted);font-weight:700;"></div>
+        </div>
+        <button class="btn btn-orange" id="resumeLastBtn" onclick="resumeLastReviewed()">▶️ استئناف المراجعة</button>
+      </div>
+
+      <div class="library-header-bar">
+        <h2 style="font-size:18px;font-weight:900;margin:0;color:var(--blue-dark);">اختر المادة للمراجعة:</h2>
+        <button class="btn btn-outline" id="cloudSyncBtn" style="padding:6px 12px;font-size:12px;" onclick="refreshFromCloud()">🔄 تحديث فوري من السحابة</button>
+      </div>
+      <div class="subjects-grid" id="subjectsGrid"></div>
+
+      <div id="homeBottomWidgets">
+        <div class="bottom-widgets">
+          <div class="card">
+            <div class="card-title">
+              <span>⚡ تحدي اليوم السريع</span>
+              <span class="xp-badge">+10 XP</span>
+            </div>
+            <p id="dailyChallengeQuestion" style="font-size:13.5px;font-weight:700;line-height:1.6;color:var(--text);"></p>
+            <div class="quick-actions-row">
+              <button class="btn btn-outline" style="font-size:12px;padding:6px 12px;" onclick="toggleChallengeAnswer()">💡 إظهار المفتاح</button>
+              <button class="btn btn-orange" style="font-size:12px;padding:6px 12px;" id="claimChallengeBtn" onclick="claimDailyChallenge()">✅ أنجزت التحدي</button>
+            </div>
+            <div class="challenge-answer hidden" id="dailyChallengeAnswer"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>🧭 أدواتك السريعة للبكالوريا</span>
+              <span style="font-size:12px;color:var(--blue);font-weight:800;">A+ Ready</span>
+            </div>
+            <p style="font-size:13px;color:var(--muted);line-height:1.6;">
+              نظّم وقتك بجلسات التركيز، احسب معدلك التقديري، أو فعّل اشتراك VIP لفتح كامل الموارد.
+            </p>
+            <div class="quick-actions-row">
+              <button class="btn btn-primary" style="font-size:12px;padding:7px 12px;" onclick="switchTab('studyroom')">⏱️ قاعة المراجعة</button>
+              <button class="btn btn-outline" style="font-size:12px;padding:7px 12px;" onclick="switchTab('calculator')">🧮 حاسبة المعدل</button>
+              <button class="btn btn-orange" style="font-size:12px;padding:7px 12px;" onclick="switchTab('account')">👑 حسابي / VIP</button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="app-footer">
+          BAC IN POCKET • نجاحك في جيبك — رفيقك المنظم لمراجعة البكالوريا
+        </footer>
+      </div>
+    </section>
+
+    <!-- 2. VIRTUAL STUDY ROOM -->
+    <section id="sec-studyroom" class="section">
+      <div class="study-grid">
+        <div class="card">
+          <div class="card-title">
+            <span>⏱️ مؤقّت التركيز الذكي (Pomodoro)</span>
+            <span class="xp-badge">+20 XP لكل جلسة</span>
+          </div>
+          <div class="form-group">
+            <label>المادة التي تراجعها الآن:</label>
+            <select id="roomSubjectSelect" onchange="loadRoomResources()"></select>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button class="chip active" onclick="setTimerMinutes(25, this)">25 د تركيز</button>
+            <button class="chip" onclick="setTimerMinutes(45, this)">45 د تحرير</button>
+            <button class="chip" onclick="setTimerMinutes(5, this)">5 د راحة</button>
+          </div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div style="display:flex;gap:10px;justify-content:center;">
+            <button class="btn btn-orange" onclick="startTimer()">▶️ ابدأ الجلسة</button>
+            <button class="btn btn-outline" onclick="pauseTimer()">⏸️ إيقاف</button>
+            <button class="btn btn-outline" onclick="resetTimer()">🔄 إعادة</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>✅ أهداف هذه الحصة</span></div>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <input type="text" id="todoInput" placeholder="مثلاً: تلخيص محور الدولة والسلطة..." />
+            <button class="btn btn-primary" onclick="addTodo()">إضافة</button>
+          </div>
+          <div id="todoList"></div>
+
+          <div class="form-group" style="margin-top:16px;">
+            <label>📝 دفتر التلخيص والشواهد السريع:</label>
+            <textarea id="quickNotes" rows="4" placeholder="اكتب هنا أهم الأفكار، الشواهد الفلسفية أو الأدبية..." oninput="saveNotes()"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <div class="card-title"><span id="roomResTitle">📚 موارد المادة المختارة داخل القاعة</span></div>
+        <div class="contents-grid" id="roomResourcesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. BAC CALCULATOR -->
+    <section id="sec-calculator" class="section">
+      <div class="card" style="max-width:680px;margin:0 auto;">
+        <div class="card-title"><span>🧮 حاسبة معدل البكالوريا (شعبة الآداب)</span></div>
+        <div id="calcInputs"></div>
+        <button class="btn btn-orange" style="width:100%;margin-top:14px;padding:12px;" onclick="calculateBac()">احسب المعدل التقديري</button>
+        <div class="avg-result hidden" id="avgResultBox"></div>
+      </div>
+    </section>
+
+    <!-- 4. ACCOUNT & SUBSCRIPTION -->
+    <section id="sec-account" class="section">
+      <div class="study-grid">
+        <div class="card" id="authCard">
+          <div class="card-title"><span id="authModeTitle">🔐 تسجيل الدخول أو إنشاء حساب</span></div>
+          <div class="form-group" id="nameFieldGroup">
+            <label>الاسم الكامل:</label>
+            <input type="text" id="authName" placeholder="أدخل اسمك ولقبك" />
+          </div>
+          <div class="form-group">
+            <label>البريد الإلكتروني:</label>
+            <input type="email" id="authEmail" placeholder="example@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label>كلمة السر:</label>
+            <input type="password" id="authPassword" placeholder="6 أحرف على الأقل" />
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" style="flex:1;" onclick="handleLogin()">تسجيل الدخول</button>
+            <button class="btn btn-orange" style="flex:1;" onclick="handleSignUp()">إنشاء حساب جديد</button>
+          </div>
+        </div>
+
+        <div class="card hidden" id="profileCard">
+          <div class="card-title">
+            <span>👤 ملف التلميذ</span>
+            <button class="btn btn-danger" style="padding:5px 10px;font-size:12px;" onclick="handleLogout()">خروج</button>
+          </div>
+          <p style="margin-bottom:6px;"><strong>الاسم:</strong> <span id="profName"></span></p>
+          <p style="margin-bottom:6px;"><strong>البريد:</strong> <span id="profEmail"></span></p>
+          <p style="margin-bottom:6px;"><strong>حالة الاشتراك:</strong> <span id="profStatus"></span></p>
+          <p style="margin-bottom:6px;" id="profVipExpiryRow" class="hidden"><strong>تاريخ انتهاء الاشتراك:</strong> <span id="profVipExpiry"></span></p>
+          <p style="margin-bottom:12px;"><strong>رصيد النقاط:</strong> <span id="profPoints" style="color:var(--orange);font-weight:900;"></span></p>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>👑 تفعيل اشتراك VIP</span></div>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px;">
+            افتح جميع الفروض المصلحة، الفيديوات الحصرية، وملفات الـ PDF وHTML التفاعلية لكامل السنة الدراسية.
+          </p>
+          <div style="background:var(--orange-light);padding:12px;border-radius:12px;margin-bottom:14px;font-size:13px;">
+            <strong>💳 طريقة الاشتراك في تونس:</strong><br/>
+            تواصل معنا للحصول على كود التفعيل الفوري عبر D17 أو تحويل بريدي، ثم أدخل الكود في الخانة أسفله:
+          </div>
+          <div class="form-group">
+            <label>أدخل كود التفعيل (VIP Code):</label>
+            <input type="text" id="vipCodeInput" placeholder="مثال: BAC-2027-XXXX" style="text-transform:uppercase;" />
+          </div>
+          <button class="btn btn-orange" style="width:100%;" onclick="redeemVipCode()">تفعيل الاشتراك الآن 🚀</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ADMIN PANEL -->
+    <section id="sec-admin" class="section">
+      <div class="study-grid">
+        <div class="card">
+          <div class="card-title"><span>➕ إضافة محتوى جديد (يظهر فوراً ويبقى ثابتاً)</span></div>
+          <div class="form-group">
+            <label>عنوان الدرس / الملف:</label>
+            <input type="text" id="admTitle" placeholder="مثلاً: منهجية تحليل نص فلسفي" />
+          </div>
+          <div class="form-group">
+            <label>المادة:</label>
+            <select id="admSubject" onchange="syncAdminChapterOptions()"></select>
+          </div>
+          <div class="form-group">
+            <label>المحور:</label>
+            <select id="admChapter"></select>
+          </div>
+          <div class="form-group">
+            <label>نوع المحتوى:</label>
+            <select id="admType">
+              <option value="ملخص">ملخص</option>
+              <option value="درس">درس</option>
+              <option value="اختبار">اختبار</option>
+              <option value="امتحانات بكالوريا مع الإصلاح">امتحانات بكالوريا مع الإصلاح</option>
+              <option value="درس / ملخص">درس / ملخص</option>
+              <option value="فرض / بكالوريا">فرض / بكالوريا</option>
+              <option value="منهجية">منهجية</option>
+              <option value="نصوص">نصوص</option>
+              <option value="فيديوات">فيديوات</option>
+              <option value="PDF">PDF</option>
+              <option value="HTML">HTML</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>مستوى الوصول:</label>
+            <select id="admAccess">
+              <option value="free">مجاني للجميع (Free)</option>
+              <option value="vip">للمشتركين فقط (VIP 👑)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>📁 اختر ملفاً من هاتفك (HTML و TXT يُدمجان داخل التطبيق مباشرة):</label>
+            <input type="file" id="admFile" accept=".html,.htm,.txt,.pdf,video/*" />
+          </div>
+          <div class="form-group">
+            <label>وصف مختصر يظهر في البطاقة (اختياري):</label>
+            <input type="text" id="admDesc" placeholder="وصف سريع لمحتوى الدرس..." />
+          </div>
+          <div class="form-group">
+            <label>أو اكتب النص / كود HTML مباشرة هنا:</label>
+            <textarea id="admBodyText" rows="4" placeholder="يمكنك كتابة النص التعليمي هنا أو تركه فارغاً إذا اخترت ملف HTML/TXT من هاتفك..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>رابط فيديو (YouTube) أو ملف (Google Drive / PDF) ليُعرض داخل التطبيق بدون استهلاك مساحة:</label>
+            <input type="url" id="admUrl" placeholder="https://youtu.be/... أو https://drive.google.com/..." />
+          </div>
+          <button class="btn btn-orange" style="width:100%;" id="publishBtn" onclick="publishContent()">📤 نشر وتثبيت المحتوى في التطبيق</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>🧭 إدارة محاور المواد</span></div>
+          <div class="form-group">
+            <label>اختر المادة لإضافة محور لها:</label>
+            <select id="chapAdminSubject" onchange="renderAdminChapters()"></select>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <input type="text" id="newChapterName" placeholder="اكتب اسم المحور الجديد..." />
+            <button class="btn btn-primary" style="flex-shrink:0;" onclick="addChapter()">إضافة محور</button>
+          </div>
+          <div id="adminChaptersList" style="max-height:170px;overflow-y:auto;margin-bottom:18px;"></div>
+
+          <div class="card-title"><span>🎟️ توليد أكواد اشتراك VIP</span></div>
+          <div class="code-gen-box">
+            <select id="codeDuration" onchange="syncCustomDaysInput()">
+              <option value="7">أسبوع واحد (7 أيام)</option>
+              <option value="30" selected>شهر واحد (30 يوماً)</option>
+              <option value="90">ثلاثية (90 يوماً)</option>
+              <option value="365">سنة كاملة (365 يوماً)</option>
+              <option value="custom">مدة مخصصة بالأيام...</option>
+            </select>
+            <div class="custom-days-wrap hidden" id="customDaysWrap">
+              <input type="number" id="customDaysInput" min="1" max="3650" step="1" placeholder="عدد الأيام (مثلاً 45)" />
+            </div>
+            <button class="btn btn-primary" id="generateCodeBtn" onclick="generateVipCode()">توليد كود</button>
+          </div>
+
+          <div class="generated-code-banner hidden" id="latestGeneratedCodeBox">
+            <div>
+              <div style="font-size:11.5px;font-weight:800;color:var(--orange-dark);">✅ أحدث كود تم توليده (<span id="latestCodeDays"></span>)</div>
+              <div class="generated-code-value" id="latestCodeText" style="margin-top:4px;"></div>
+            </div>
+            <button class="btn btn-orange" style="padding:6px 12px;font-size:12px;" onclick="copyVipCode(document.getElementById('latestCodeText').textContent)">📋 نسخ الكود</button>
+          </div>
+
+          <div id="vipCodesList" style="max-height:160px;overflow-y:auto;margin-bottom:18px;"></div>
+
+          <div class="card-title">
+            <span>👥 التلاميذ المسجلون</span>
+            <span style="font-size:12px;color:var(--muted);" id="studentsCountLabel">20 / صفحة</span>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:10px;">
+            <input type="text" id="studentSearchInput" placeholder="ابحث بالاسم أو البريد الإلكتروني..." oninput="onStudentSearch()" />
+            <button class="btn btn-outline" style="padding:6px 10px;" onclick="loadAdminData(0)">بحث</button>
+          </div>
+          <div id="studentsList" style="max-height:180px;overflow-y:auto;"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;">
+            <button class="btn btn-outline" style="padding:5px 10px;font-size:12px;" id="prevStudentsBtn" onclick="changeStudentsPage(-1)">⬅️ السابق</button>
+            <span style="font-size:12px;font-weight:700;" id="studentsPageLabel">صفحة 1</span>
+            <button class="btn btn-outline" style="padding:5px 10px;font-size:12px;" id="nextStudentsBtn" onclick="changeStudentsPage(1)">التالي ➡️</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <div class="card-title">
+          <span>🗂️ إدارة المحتوى المنشور</span>
+          <button class="btn btn-outline" style="padding:5px 10px;font-size:12px;" onclick="refreshFromCloud()">🔄 تحديث فوري من السحابة</button>
+        </div>
+        <div id="adminContentsList"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Content Reader / Player Modal -->
+  <div class="modal-backdrop" id="viewerModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+        <h3 id="modalTitle" style="color:var(--blue-dark);font-weight:900;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></h3>
+        <button class="btn btn-danger" style="flex-shrink:0;" onclick="closeModal()">✕ إغلاق</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Edit Content Modal -->
+  <div class="modal-backdrop" id="editContentModal">
+    <div class="modal-box" style="max-width:620px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;">
+        <h3 style="color:var(--blue-dark);font-weight:900;font-size:16px;">✏️ تعديل محتوى منشور</h3>
+        <button class="btn btn-danger" style="flex-shrink:0;" onclick="closeEditModal()">✕ إغلاق</button>
+      </div>
+
+      <input type="hidden" id="editContentId" />
+
+      <div class="form-group">
+        <label>العنوان:</label>
+        <input type="text" id="editTitle" />
+      </div>
+
+      <div class="form-group">
+        <label>المادة:</label>
+        <select id="editSubject" onchange="syncEditChapterOptions()"></select>
+      </div>
+
+      <div class="form-group">
+        <label>المحور:</label>
+        <select id="editChapter"></select>
+      </div>
+
+      <div class="form-group">
+        <label>نوع المحتوى:</label>
+        <select id="editType">
+          <option value="ملخص">ملخص</option>
+          <option value="درس">درس</option>
+          <option value="اختبار">اختبار</option>
+          <option value="امتحانات بكالوريا مع الإصلاح">امتحانات بكالوريا مع الإصلاح</option>
+          <option value="درس / ملخص">درس / ملخص</option>
+          <option value="فرض / بكالوريا">فرض / بكالوريا</option>
+          <option value="منهجية">منهجية</option>
+          <option value="نصوص">نصوص</option>
+          <option value="فيديوات">فيديوات</option>
+          <option value="PDF">PDF</option>
+          <option value="HTML">HTML</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>مستوى الوصول:</label>
+        <select id="editAccess">
+          <option value="free">مجاني للجميع (Free)</option>
+          <option value="vip">للمشتركين فقط (VIP 👑)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>الوصف المختصر:</label>
+        <input type="text" id="editDesc" />
+      </div>
+
+      <div class="form-group">
+        <label>رابط الملف أو الفيديو (اختياري):</label>
+        <input type="url" id="editUrl" placeholder="https://..." />
+      </div>
+
+      <div class="form-group">
+        <label>النص أو كود HTML (اختياري):</label>
+        <textarea id="editBodyText" rows="5"></textarea>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="closeEditModal()">إلغاء</button>
+        <button class="btn btn-orange" id="saveEditBtn" onclick="saveEditedContent()">💾 حفظ التعديلات</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SUPABASE_URL = 'https://qerhvojlxiebfncbekdw.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_CK_zK9ImgKDbAT-Kk6J_-A_ARkk8zYd';
+    const ADMIN_EMAIL = 'imedslimi910@gmail.com';
+    const CACHE_KEY = 'bac_contents_meta_v2';
+    const CHAPTERS_CACHE_KEY = 'bac_chapters_v1';
+    const BODY_CACHE_PREFIX = 'bac_body_v2_';
+    const LAST_REVIEWED_KEY = 'bac_last_reviewed_v1';
+    const LAST_VIP_CODE_KEY = 'bac_last_vip_code_v1';
+    const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+    const STUDENTS_PAGE_SIZE = 20;
+    const CORE_SUBTYPES = ['ملخص', 'درس', 'اختبار', 'امتحانات بكالوريا مع الإصلاح'];
+    const UNASSIGNED_CHAPTER_KEY = '__NO_CHAPTER__';
+    const OTHER_SUBTYPE_KEY = '__OTHER_SUBTYPE__';
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const SUBJECTS = [
+      { name: 'الفلسفة', icon: '🧠', coeff: 4 },
+      { name: 'العربية', icon: '📖', coeff: 4 },
+      { name: 'التاريخ والجغرافيا', icon: '🌍', coeff: 3 },
+      { name: 'التفكير الإسلامي', icon: '🕌', coeff: 1 },
+      { name: 'الفرنسية', icon: '🇫🇷', coeff: 2 },
+      { name: 'الإنجليزية', icon: '🇬🇧', coeff: 2 }
+    ];
+
+    const QUOTES = [
+      'الفلسفة ليست حفظاً للأقوال، بل قدرة على بناء إشكالية ومناقشتها بحجج متماسكة.',
+      'في العربية: اقرأ النص ثلاث مرات قبل الشروع في التفكيك، ففهم البناء نصف الإجابة.',
+      'التاريخ والجغرافيا مادة منهجية بامتياز: مقدمة واضحة، تخطيط منظم، وخاتمة تفتح أفقاً.',
+      'قليل دائم خير من كثير منقطع: 45 دقيقة من التركيز العميق تصنع الفارق كل يوم.',
+      'علامة A+ تُبنى اليوم بتركيزك في المراجعة وحلّك للتمارين، واصل بثقة!'
+    ];
+
+    const DAILY_CHALLENGES = [
+      {
+        q: 'فلسفة: كيف نميّز بين الوعي الفردي للذات وإدراك الغير كـ «أنا آخر» وليس مجرد موضوع؟',
+        a: 'الوعي علاقة بالذات والتأمل فيها، بينما الغيرية تفترض تقابلاً حوارياً وتبادلاً للاعتراف والتواصل لا اختزال الغير في شيء.'
+      },
+      {
+        q: 'عربية: ما أول خطوة منهجية عند مواجهة نص شعري أو نثري في الامتحان؟',
+        a: 'قراءة متأنية لفهم المعنى الإجمالي، تحديد الإشكالية أو الفكرة المحورية، ثم ضبط التصميم قبل تحرير الإجابة.'
+      },
+      {
+        q: 'تاريخ وجغرافيا: ما عناصر المقدمة الناجحة لأي سؤال مقالي؟',
+        a: 'تمهيد عام موجز في سياق الموضوع، إبراز الإشكالية/الرهان، وطرح تساؤلات دقيقة تقود التحليل.'
+      }
+    ];
+
+    function normalizeKey(str) {
+      return String(str || '')
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function safeStorageSet(key, val) {
+      try {
+        localStorage.setItem(key, val);
+      } catch (e) {
+        if (key.startsWith(BODY_CACHE_PREFIX)) {
+          try {
+            Object.keys(localStorage)
+              .filter(k => k.startsWith(BODY_CACHE_PREFIX))
+              .forEach(k => localStorage.removeItem(k));
+            localStorage.setItem(key, val);
+          } catch (e2) {}
+        }
+      }
+    }
+
+    let allContents = [];
+    let allChapters = JSON.parse(localStorage.getItem(CHAPTERS_CACHE_KEY) || '[]');
+    let selectedSubject = 'الكل';
+    let selectedChapter = '';
+    let selectedSubtype = '';
+    let showAllInSubject = false;
+    let currentUser = null;
+    let isStudentPreview = false;
+    let userProfile = {
+      points: Number(localStorage.getItem('bac_points') || 0),
+      completed: JSON.parse(localStorage.getItem('bac_completed') || '[]'),
+      favorites: JSON.parse(localStorage.getItem('bac_favorites') || '[]'),
+      is_vip: false,
+      vip_expires_at: null,
+      role: 'student'
+    };
+
+    let syncTimer = null;
+    let hasPendingSync = false;
+    let studentsPage = 0;
+    let studentSearchTimer = null;
+    let lastGeneratedCodeRecord = null;
+
+    try {
+      const savedCodeRaw = localStorage.getItem(LAST_VIP_CODE_KEY);
+      if (savedCodeRaw) {
+        const parsedCode = JSON.parse(savedCodeRaw);
+        if (parsedCode && parsedCode.code) {
+          lastGeneratedCodeRecord = parsedCode;
+        }
+      }
+    } catch (e) {}
+
+    function isAdminAccount() {
+      const emailMatch = currentUser && (currentUser.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
+      return Boolean(emailMatch || userProfile.role === 'admin');
+    }
+
+    function isEffectiveAdmin() {
+      return isAdminAccount() && !isStudentPreview;
+    }
+
+    function hasEffectiveVipAccess() {
+      if (isStudentPreview) return false;
+      return Boolean(userProfile.is_vip || isAdminAccount());
+    }
+
+    function formatVipExpiryDisplay(isoDate, isVipActive) {
+      const row = document.getElementById('profVipExpiryRow');
+      const span = document.getElementById('profVipExpiry');
+      if (!row || !span) return;
+
+      if (!isVipActive) {
+        row.classList.add('hidden');
+        span.textContent = '';
+        return;
+      }
+
+      row.classList.remove('hidden');
+
+      if (!isoDate) {
+        span.innerHTML = '<span style="color:var(--success);font-weight:800;">مفعّل دائم (دون تاريخ انتهاء)</span>';
+        return;
+      }
+
+      const expDate = new Date(isoDate);
+      if (isNaN(expDate.getTime())) {
+        span.innerHTML = '<span style="color:var(--success);font-weight:800;">مفعّل</span>';
+        return;
+      }
+
+      const formattedDate = expDate.toLocaleDateString('ar-TN', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      const diffDays = Math.ceil((expDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+      if (diffDays <= 0) {
+        span.innerHTML = `<span style="color:var(--danger);font-weight:800;">انتهى في ${formattedDate}</span>`;
+      } else if (diffDays <= 5) {
+        span.innerHTML = `<span style="color:var(--orange-dark);font-weight:800;">${formattedDate} (متبقٍ ${diffDays} ${diffDays === 1 ? 'يوم' : 'أيام'})</span>`;
+      } else {
+        span.innerHTML = `<span style="color:var(--blue-dark);font-weight:800;">${formattedDate} (متبقٍ ${diffDays} يوماً)</span>`;
+      }
+    }
+
+    function toggleStudentPreview() {
+      if (!isAdminAccount()) return;
+
+      isStudentPreview = !isStudentPreview;
+
+      if (isStudentPreview) {
+        const activeTab = document.querySelector('.section.active')?.id;
+        if (activeTab === 'sec-admin') {
+          switchTab('library');
+        }
+        showToast('وضع معاينة التلميذ مفعّل — ترى التطبيق كمشترك غير VIP');
+      } else {
+        showToast('تمت العودة إلى وضع المشرف الكامل ✅');
+      }
+
+      updateUserUI();
+      renderSubjectsGrid();
+      loadRoomResources();
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      initCountdown();
+      initDailyQuote();
+      initDailyChallenge();
+      populateSubjectSelectors();
+      syncCustomDaysInput();
+      renderLatestGeneratedCodeBanner();
+      syncAdminChapterOptions();
+      renderAdminChapters();
+      renderSubjectsGrid();
+      renderLastReviewedCard();
+      renderCalculator();
+      renderTodos();
+      document.getElementById('quickNotes').value = localStorage.getItem('bac_notes') || '';
+
+      window.addEventListener('beforeunload', () => {
+        if (hasPendingSync) flushProfileSync();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && hasPendingSync) flushProfileSync();
+      });
+
+      await checkUserSession();
+      await fetchChapters(false);
+      await fetchContents(false);
+      loadRoomResources();
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => { t.style.display = 'none'; }, 3500);
+    }
+
+    function switchTab(tabName) {
+      if (tabName === 'admin' && !isEffectiveAdmin()) {
+        showToast('لوحة الإدارة متاحة للمشرف فقط في الوضع الإداري');
+        tabName = 'library';
+      }
+      if (hasPendingSync) flushProfileSync();
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`sec-${tabName}`).classList.add('active');
+      const activeBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    function saveLastReviewed(item) {
+      if (!item) return;
+      const payload = {
+        id: String(item.id),
+        title: item.title || '',
+        subject: item.subject || '',
+        chapter: item.chapter || '',
+        type: item.type || item.format || 'درس',
+        ts: Date.now()
+      };
+      safeStorageSet(LAST_REVIEWED_KEY, JSON.stringify(payload));
+      renderLastReviewedCard();
+    }
+
+    function renderLastReviewedCard() {
+      const card = document.getElementById('lastReviewedCard');
+      if (!card) return;
+      try {
+        const raw = localStorage.getItem(LAST_REVIEWED_KEY);
+        if (!raw) {
+          card.classList.add('hidden');
+          return;
+        }
+        const last = JSON.parse(raw);
+        if (!last || !last.id) {
+          card.classList.add('hidden');
+          return;
+        }
+        document.getElementById('lastReviewedTitle').textContent = last.title || 'مورد مراجعة';
+        document.getElementById('lastReviewedMeta').textContent =
+          `${last.subject || ''}${last.chapter ? ' ← ' + last.chapter : ''} • ${last.type || ''}`;
+        card.classList.remove('hidden');
+      } catch (e) {
+        card.classList.add('hidden');
+      }
+    }
+
+    function resumeLastReviewed() {
+      try {
+        const raw = localStorage.getItem(LAST_REVIEWED_KEY);
+        if (!raw) return;
+        const last = JSON.parse(raw);
+        if (last && last.id) {
+          openContent(String(last.id));
+        }
+      } catch (e) {}
+    }
+
+    function initCountdown() {
+      const bacDate = new Date('2027-06-02T08:00:00+01:00');
+      const now = new Date();
+      const diff = Math.max(0, Math.ceil((bacDate - now) / (1000 * 60 * 60 * 24)));
+      document.getElementById('bacCountdown').textContent = diff;
+    }
+
+    function initDailyQuote() {
+      const idx = new Date().getDate() % QUOTES.length;
+      document.getElementById('dailyQuoteText').textContent = QUOTES[idx];
+    }
+
+    function getTodayChallengeKey() {
+      const d = new Date();
+      return `bac_ch_${d.getFullYear()}_${d.getMonth() + 1}_${d.getDate()}`;
+    }
+
+    function initDailyChallenge() {
+      const idx = new Date().getDate() % DAILY_CHALLENGES.length;
+      const ch = DAILY_CHALLENGES[idx];
+      document.getElementById('dailyChallengeQuestion').textContent = ch.q;
+      document.getElementById('dailyChallengeAnswer').textContent = ch.a;
+      if (localStorage.getItem(getTodayChallengeKey())) {
+        const btn = document.getElementById('claimChallengeBtn');
+        btn.textContent = '✅ تم ربح النقاط';
+        btn.disabled = true;
+      }
+    }
+
+    function toggleChallengeAnswer() {
+      document.getElementById('dailyChallengeAnswer').classList.toggle('hidden');
+    }
+
+    function claimDailyChallenge() {
+      const key = getTodayChallengeKey();
+      if (localStorage.getItem(key)) return;
+      safeStorageSet(key, '1');
+      const btn = document.getElementById('claimChallengeBtn');
+      btn.textContent = '✅ تم ربح النقاط';
+      btn.disabled = true;
+      addPoints(10, 'أنجزت تحدي اليوم السريع!');
+    }
+
+    function boostMood(type) {
+      const box = document.getElementById('moodReply');
+      const msgs = {
+        tired: 'خذ 10 دقائق راحة بعيداً عن الشاشة، اشرب كوب ماء، ثم ابدأ بجلسة 25 دقيقة خفيفة لمراجعة ملخص قصير.',
+        stressed: 'التوتر طبيعي دليل حرصك! قسّم المراجعة إلى مهام صغيرة في قاعة المراجعة وابدأ بأسهل درس.',
+        ready: 'رائع! افتح قاعة المراجعة الآن، اضبط مؤقّت 45 دقيقة واكسب +20 نقطة XP!'
+      };
+      box.textContent = msgs[type];
+      box.style.display = 'block';
+    }
+
+    async function checkUserSession() {
+      const { data: { session } } = await db.auth.getSession();
+      if (session && session.user) {
+        currentUser = session.user;
+        await loadOrCreateProfile(currentUser);
+      }
+      updateUserUI();
+    }
+
+    async function loadOrCreateProfile(user) {
+      const isAdminEmail = (user.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
+      const { data: existingRows } = await db
+        .from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .limit(1);
+
+      let data = existingRows && existingRows[0] ? existingRows[0] : null;
+
+      if (!data) {
+        const newProf = {
+          id: user.id,
+          email: user.email,
+          full_name: user.user_metadata?.full_name || user.email.split('@')[0],
+          role: isAdminEmail ? 'admin' : 'student',
+          is_vip: isAdminEmail,
+          vip_expires_at: null,
+          points: userProfile.points || 0,
+          completed_items: userProfile.completed || [],
+          favorites: userProfile.favorites || []
+        };
+        const res = await db.from('profiles').insert(newProf).select().single();
+        data = res.data || newProf;
+      } else if (isAdminEmail && (data.role !== 'admin' || !data.is_vip)) {
+        await db.from('profiles').update({ role: 'admin', is_vip: true }).eq('id', user.id);
+        data.role = 'admin';
+        data.is_vip = true;
+      }
+
+      if (isAdminEmail) {
+        data.role = 'admin';
+        data.is_vip = true;
+      }
+
+      userProfile = {
+        ...data,
+        vip_expires_at: data.vip_expires_at || null,
+        points: Math.max(data.points || 0, userProfile.points || 0),
+        completed: Array.isArray(data.completed_items) && data.completed_items.length ? data.completed_items : (userProfile.completed || []),
+        favorites: Array.isArray(data.favorites) && data.favorites.length ? data.favorites : (userProfile.favorites || [])
+      };
+
+      safeStorageSet('bac_points', userProfile.points);
+      safeStorageSet('bac_completed', JSON.stringify(userProfile.completed));
+      safeStorageSet('bac_favorites', JSON.stringify(userProfile.favorites));
+
+      if (isAdminAccount()) {
+        await loadAdminData(0);
+      }
+    }
+
+    function updateUserUI() {
+      const pts = userProfile.points || 0;
+      document.getElementById('headerPoints').textContent = `${pts} XP`;
+
+      let level = 'مجتهد 🌱';
+      if (pts >= 300) level = 'نخبة A+ 🏆';
+      else if (pts >= 150) level = 'قنّاص البكالوريا 🎯';
+      else if (pts >= 60) level = 'باحث مثابر 🔥';
+      document.getElementById('levelTitle').textContent = `المستوى: ${level}`;
+
+      const pct = Math.min(100, Math.round((pts % 100) || (pts > 0 ? 100 : 5)));
+      document.getElementById('globalProgressBar').style.width = `${pct}%`;
+      document.getElementById('globalProgressText').textContent = `${pts} XP • ${level}`;
+
+      const previewBtn = document.getElementById('studentPreviewBtn');
+      const adminBtn = document.getElementById('adminNavBtn');
+
+      if (currentUser) {
+        document.getElementById('authCard').classList.add('hidden');
+        document.getElementById('profileCard').classList.remove('hidden');
+        const name = userProfile.full_name || currentUser.email.split('@')[0];
+        document.getElementById('userGreeting').textContent = isStudentPreview ? `${name} (معاينة تلميذ)` : name;
+        document.getElementById('profName').textContent = name;
+        document.getElementById('profEmail').textContent = currentUser.email;
+        document.getElementById('profPoints').textContent = `${pts} XP (${level})`;
+
+        const hasVip = hasEffectiveVipAccess();
+        document.getElementById('profStatus').innerHTML = hasVip
+          ? '<span style="color:var(--success);font-weight:900;">مشترك VIP 👑 (مفعّل)</span>'
+          : '<span style="color:var(--muted);">حساب مجاني</span>';
+        formatVipExpiryDisplay(userProfile.vip_expires_at, hasVip);
+        document.getElementById('headerVipBadge').classList.toggle('hidden', !hasVip);
+
+        if (isAdminAccount()) {
+          previewBtn.classList.remove('hidden');
+          previewBtn.textContent = isStudentPreview ? '🔙 وضع المشرف' : '👁️ معاينة كتلميذ';
+        } else {
+          previewBtn.classList.add('hidden');
+        }
+
+        adminBtn.classList.toggle('hidden', !isEffectiveAdmin());
+      } else {
+        isStudentPreview = false;
+        document.getElementById('authCard').classList.remove('hidden');
+        document.getElementById('profileCard').classList.add('hidden');
+        document.getElementById('userGreeting').textContent = 'زائر';
+        document.getElementById('headerVipBadge').classList.add('hidden');
+        formatVipExpiryDisplay(null, false);
+        previewBtn.classList.add('hidden');
+        adminBtn.classList.add('hidden');
+      }
+    }
+
+    async function handleSignUp() {
+      const full_name = document.getElementById('authName').value.trim();
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      if (!email || !password) return showToast('يرجى إدخال البريد وكلمة السر');
+
+      const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: full_name || email.split('@')[0] } }
+      });
+
+      if (error) return showToast('تعذّر إنشاء الحساب: ' + error.message);
+
+      if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        return showToast('هذا البريد مسجّل مسبقاً، اضغط «تسجيل الدخول».');
+      }
+
+      showToast('تم إنشاء الحساب بنجاح! مرحباً بك في BAC IN POCKET');
+      if (data.user && data.session) {
+        currentUser = data.user;
+        isStudentPreview = false;
+        await loadOrCreateProfile(currentUser);
+        updateUserUI();
+        renderSubjectsGrid();
+      } else if (data.user) {
+        showToast('تم إرسال رابط تأكيد إلى بريدك الإلكتروني إذا كان التفعيل مفعّلاً.');
+      }
+    }
+
+    async function handleLogin() {
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      if (!email || !password) return showToast('يرجى إدخال البريد وكلمة السر');
+
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      if (error) return showToast('تعذّر تسجيل الدخول: ' + error.message);
+
+      currentUser = data.user;
+      isStudentPreview = false;
+      await loadOrCreateProfile(currentUser);
+      updateUserUI();
+      renderSubjectsGrid();
+      showToast('تم تسجيل الدخول بنجاح ✅');
+    }
+
+    async function handleLogout() {
+      if (hasPendingSync) await flushProfileSync();
+      await db.auth.signOut();
+      currentUser = null;
+      isStudentPreview = false;
+      userProfile = {
+        points: 0,
+        completed: [],
+        favorites: [],
+        is_vip: false,
+        vip_expires_at: null,
+        role: 'student'
+      };
+      localStorage.removeItem('bac_points');
+      localStorage.removeItem('bac_completed');
+      localStorage.removeItem('bac_favorites');
+      document.getElementById('adminNavBtn').classList.add('hidden');
+      updateUserUI();
+      renderSubjectsGrid();
+      switchTab('library');
+      showToast('تم تسجيل الخروج');
+    }
+
+    function scheduleProfileSync() {
+      if (!currentUser) return;
+      hasPendingSync = true;
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => {
+        flushProfileSync();
+      }, 10000);
+    }
+
+    async function flushProfileSync() {
+      if (!currentUser || !hasPendingSync) return;
+      hasPendingSync = false;
+      clearTimeout(syncTimer);
+      try {
+        await db.from('profiles').update({
+          points: userProfile.points,
+          completed_items: userProfile.completed,
+          favorites: userProfile.favorites
+        }).eq('id', currentUser.id);
+      } catch (e) {
+        console.warn('Sync postponed:', e);
+        hasPendingSync = true;
+      }
+    }
+
+    function addPoints(amount, reason) {
+      userProfile.points = (userProfile.points || 0) + amount;
+      safeStorageSet('bac_points', userProfile.points);
+      updateUserUI();
+      showToast(`+${amount} XP 🎉 ${reason}`);
+      scheduleProfileSync();
+    }
+
+    async function redeemVipCode() {
+      if (!currentUser) {
+        showToast('يرجى تسجيل الدخول أو إنشاء حساب أولاً لتفعيل الكود');
+        return;
+      }
+      const code = document.getElementById('vipCodeInput').value.trim().toUpperCase();
+      if (!code) return showToast('أدخل كود التفعيل أولاً');
+
+      const { data, error } = await db.from('vip_codes').select('*').eq('code', code).single();
+      if (error || !data) return showToast('كود التفعيل غير صحيح');
+      if (data.is_used) return showToast('هذا الكود مستعمل مسبقاً');
+
+      const expires = new Date();
+      expires.setDate(expires.getDate() + (data.duration_days || 30));
+      const expiresIso = expires.toISOString();
+
+      await db.from('vip_codes').update({
+        is_used: true,
+        used_by: currentUser.id,
+        used_by_email: currentUser.email,
+        used_at: new Date().toISOString()
+      }).eq('code', code);
+
+      await db.from('profiles').update({
+        is_vip: true,
+        vip_expires_at: expiresIso
+      }).eq('id', currentUser.id);
+
+      userProfile.is_vip = true;
+      userProfile.vip_expires_at = expiresIso;
+      isStudentPreview = false;
+      document.getElementById('vipCodeInput').value = '';
+      updateUserUI();
+      renderSubjectsGrid();
+      showToast('مبروك! تم تفعيل اشتراك VIP بنجاح 👑');
+    }
+
+    function populateSubjectSelectors() {
+      ['roomSubjectSelect', 'admSubject', 'chapAdminSubject'].forEach(id => {
+        const sel = document.getElementById(id);
+        if (sel) {
+          sel.innerHTML = SUBJECTS.map(s => `<option value="${s.name}">${s.icon} ${s.name}</option>`).join('');
+        }
+      });
+    }
+
+    function isSameSubject(a, b) {
+      return normalizeKey(a) === normalizeKey(b);
+    }
+
+    function isSameChapter(a, b) {
+      return normalizeKey(a) === normalizeKey(b);
+    }
+
+    function isSameSubtype(itemType, subtype) {
+      return normalizeKey(itemType) === normalizeKey(subtype);
+    }
+
+    function isOtherSubtype(itemType) {
+      const t = normalizeKey(itemType);
+      if (!t) return true;
+      return !CORE_SUBTYPES.some(st => normalizeKey(st) === t);
+    }
+
+    async function fetchChapters(forceRefresh = false) {
+      if (!forceRefresh) {
+        try {
+          const cachedRaw = localStorage.getItem(CHAPTERS_CACHE_KEY);
+          if (cachedRaw) {
+            const parsed = JSON.parse(cachedRaw);
+            if (Array.isArray(parsed) && parsed.length) {
+              allChapters = parsed;
+              renderAdminChapters();
+              syncAdminChapterOptions();
+              renderSubjectsGrid();
+            }
+          }
+        } catch (e) {}
+      }
+
+      try {
+        const { data, error } = await db
+          .from('chapters')
+          .select('id, subject, title, created_at')
+          .order('created_at', { ascending: true });
+
+        if (!error && Array.isArray(data)) {
+          allChapters = data;
+          safeStorageSet(CHAPTERS_CACHE_KEY, JSON.stringify(allChapters));
+          renderAdminChapters();
+          syncAdminChapterOptions();
+          renderSubjectsGrid();
+        }
+      } catch (e) {}
+    }
+
+    function getSubjectChapters(subjectName) {
+      const seen = new Set();
+      const result = [];
+
+      const pushUnique = (val) => {
+        const clean = String(val || '').trim();
+        if (!clean) return;
+        const k = normalizeKey(clean);
+        if (!seen.has(k)) {
+          seen.add(k);
+          result.push(clean);
+        }
+      };
+
+      allChapters
+        .filter(ch => isSameSubject(ch.subject, subjectName))
+        .forEach(ch => pushUnique(ch.title));
+
+      allContents
+        .filter(item => isSameSubject(item.subject, subjectName) && item.chapter)
+        .forEach(item => pushUnique(item.chapter));
+
+      return result;
+    }
+
+    function syncAdminChapterOptions() {
+      const sub = document.getElementById('admSubject')?.value;
+      const sel = document.getElementById('admChapter');
+      if (!sub || !sel) return;
+      const chapters = getSubjectChapters(sub);
+      sel.innerHTML = `<option value="">— بدون محور محدد —</option>` +
+        chapters.map(ch => `<option value="${ch}">${ch}</option>`).join('');
+    }
+
+    async function addChapter() {
+      const subject = document.getElementById('chapAdminSubject').value;
+      const title = document.getElementById('newChapterName').value.trim();
+      if (!subject || !title) return showToast('اختر المادة واكتب اسم المحور');
+
+      const exists = getSubjectChapters(subject).some(ch => isSameChapter(ch, title));
+      if (exists) return showToast('هذا المحور مضاف مسبقاً لهذه المادة');
+
+      let created = { id: 'ch_' + Date.now(), subject, title };
+      try {
+        const { data, error } = await db
+          .from('chapters')
+          .insert({ subject, title })
+          .select('id, subject, title')
+          .single();
+        if (!error && data) created = data;
+      } catch (e) {}
+
+      allChapters.push(created);
+      safeStorageSet(CHAPTERS_CACHE_KEY, JSON.stringify(allChapters));
+      document.getElementById('newChapterName').value = '';
+      renderAdminChapters();
+      syncAdminChapterOptions();
+      renderSubjectsGrid();
+      showToast(`تمت إضافة محور "${title}" لمادة ${subject} ✅`);
+    }
+
+    async function deleteChapter(subject, title) {
+      const target = allChapters.find(ch => isSameSubject(ch.subject, subject) && isSameChapter(ch.title, title));
+      if (target && target.id && !String(target.id).startsWith('ch_')) {
+        try {
+          await db.from('chapters').delete().eq('id', target.id);
+        } catch (e) {}
+      }
+      allChapters = allChapters.filter(ch => !(isSameSubject(ch.subject, subject) && isSameChapter(ch.title, title)));
+      safeStorageSet(CHAPTERS_CACHE_KEY, JSON.stringify(allChapters));
+      if (isSameSubject(selectedSubject, subject) && isSameChapter(selectedChapter, title)) {
+        selectedChapter = '';
+        selectedSubtype = '';
+      }
+      renderAdminChapters();
+      syncAdminChapterOptions();
+      renderSubjectsGrid();
+      showToast('تم حذف المحور');
+    }
+
+    function renderAdminChapters() {
+      const sub = document.getElementById('chapAdminSubject')?.value;
+      const box = document.getElementById('adminChaptersList');
+      if (!sub || !box) return;
+      const chapters = getSubjectChapters(sub);
+      if (!chapters.length) {
+        box.innerHTML = '<p style="color:var(--muted);font-size:12.5px;">لا توجد محاور مضافة لهذه المادة بعد.</p>';
+        return;
+      }
+      box.innerHTML = chapters.map(ch => `
+        <div class="todo-item">
+          <span style="font-weight:700;">📌 ${ch}</span>
+          <button class="btn btn-danger" style="padding:3px 9px;font-size:11px;" onclick="deleteChapter('${sub.replace(/'/g, "\\'")}', '${ch.replace(/'/g, "\\'")}')">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function syncHomeWidgetsVisibility() {
+      const isSubjectOpen = selectedSubject !== 'الكل';
+      document.getElementById('homeTopWidgets').classList.toggle('hidden', isSubjectOpen);
+      document.getElementById('homeBottomWidgets').classList.toggle('hidden', isSubjectOpen);
+      const resumeCard = document.getElementById('lastReviewedCard');
+      if (resumeCard) {
+        if (isSubjectOpen) {
+          resumeCard.classList.add('hidden');
+        } else {
+          renderLastReviewedCard();
+        }
+      }
+    }
+
+    function selectSubject(subName, event) {
+      if (event) event.stopPropagation();
+      if (isSameSubject(selectedSubject, subName)) {
+        closeSubjectCard();
+        return;
+      }
+      selectedSubject = subName;
+      selectedChapter = '';
+      selectedSubtype = '';
+      showAllInSubject = false;
+      syncHomeWidgetsVisibility();
+      renderSubjectsGrid();
+    }
+
+    function closeSubjectCard(event) {
+      if (event) event.stopPropagation();
+      selectedSubject = 'الكل';
+      selectedChapter = '';
+      selectedSubtype = '';
+      showAllInSubject = false;
+      syncHomeWidgetsVisibility();
+      renderSubjectsGrid();
+    }
+
+    function selectChapterInside(chapterName, event) {
+      if (event) event.stopPropagation();
+      selectedChapter = chapterName;
+      selectedSubtype = '';
+      showAllInSubject = false;
+      renderSubjectsGrid();
+    }
+
+    function backToChaptersInside(event) {
+      if (event) event.stopPropagation();
+      selectedChapter = '';
+      selectedSubtype = '';
+      showAllInSubject = false;
+      renderSubjectsGrid();
+    }
+
+    function showAllSubjectInside(event) {
+      if (event) event.stopPropagation();
+      showAllInSubject = true;
+      selectedChapter = '';
+      selectedSubtype = '';
+      renderSubjectsGrid();
+    }
+
+    function selectSubtypeInside(subtypeName, event) {
+      if (event) event.stopPropagation();
+      selectedSubtype = (selectedSubtype === subtypeName) ? '' : subtypeName;
+      renderSubjectsGrid();
+    }
+
+    function renderContentCardsHtml(items) {
+      if (!items.length) {
+        return '<p style="color:var(--muted);padding:8px 0;font-size:13px;">لا يوجد محتوى في هذا الخيار حالياً.</p>';
+      }
+      const canAccessVip = hasEffectiveVipAccess();
+
+      return '<div class="contents-grid">' + items.map(item => {
+        const idStr = String(item.id);
+        const isVipItem = item.access_level === 'vip';
+        const locked = isVipItem && !canAccessVip;
+        const isDone = userProfile.completed.includes(idStr);
+        const isFav = userProfile.favorites.includes(idStr);
+        const typeLabel = item.type || item.format || 'درس';
+        const chapterTag = item.chapter ? ` • ${item.chapter}` : '';
+        const safeDesc = item.description || `مورد ${typeLabel} في مادة ${item.subject}`;
+
+        return `
+          <div class="content-item" onclick="event.stopPropagation()">
+            <div>
+              <div class="badge-row">
+                <span class="type-badge">${item.subject}${chapterTag} • ${typeLabel}</span>
+                <span class="access-badge ${isVipItem ? 'vip' : 'free'}">${isVipItem ? 'VIP 👑' : 'مجاني'}</span>
+              </div>
+              <h4 class="content-title" style="margin-top:8px;">${item.title}</h4>
+              <p class="content-desc">${safeDesc}</p>
+            </div>
+
+            <div class="content-actions">
+              ${locked
+                ? `<button class="btn btn-orange" onclick="switchTab('account')">🔒 اشترك لفتح المحتوى</button>`
+                : `<button class="btn btn-primary" onclick="openContent('${idStr}')">👁️ فتح ومراجعة</button>`
+              }
+              <button class="btn btn-outline ${isDone ? 'done' : ''}" onclick="toggleComplete('${idStr}')">
+                ${isDone ? '✅ أُنجز' : '☑️ أتممت'}
+              </button>
+              <button class="btn btn-outline" onclick="toggleFavorite('${idStr}')">${isFav ? '⭐' : '☆'}</button>
+            </div>
+          </div>
+        `;
+      }).join('') + '</div>';
+    }
+
+    function getItemsForChapter(subjectName, chapterKey) {
+      const subItems = allContents.filter(c => isSameSubject(c.subject, subjectName));
+      if (chapterKey === UNASSIGNED_CHAPTER_KEY) {
+        return subItems.filter(c => !String(c.chapter || '').trim());
+      }
+      return subItems.filter(c => isSameChapter(c.chapter, chapterKey));
+    }
+
+    function renderExpandedSubjectBody(sub) {
+      const chapters = getSubjectChapters(sub.name);
+      const subItems = allContents.filter(c => isSameSubject(c.subject, sub.name));
+      const unassignedItems = subItems.filter(c => !String(c.chapter || '').trim());
+
+      const trail = [sub.name];
+      if (selectedChapter === UNASSIGNED_CHAPTER_KEY) trail.push('موارد عامة / بدون محور');
+      else if (selectedChapter) trail.push(selectedChapter);
+
+      if (selectedSubtype === OTHER_SUBTYPE_KEY) trail.push('أنواع أخرى');
+      else if (selectedSubtype) trail.push(selectedSubtype);
+      else if (showAllInSubject) trail.push('كل المحتويات');
+
+      let bodyHtml = `
+        <div class="inside-header" onclick="event.stopPropagation()">
+          <div class="inside-subject-title">
+            <div class="subject-icon">${sub.icon}</div>
+            <div>
+              <div class="subject-name" style="margin:0;">${sub.name}</div>
+              <div style="font-size:11.5px;color:var(--muted);">بطاقة المادة التفاعلية (${subItems.length} مورد)</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-outline" style="font-size:12px;padding:5px 10px;" onclick="refreshFromCloud(event)">🔄 تحديث فوري</button>
+            ${selectedChapter ? `<button class="btn btn-outline" style="font-size:12px;padding:5px 10px;" onclick="backToChaptersInside(event)">⬅️ المحاور</button>` : ''}
+            <button class="btn btn-outline" style="font-size:12px;padding:5px 10px;" onclick="showAllSubjectInside(event)">📂 الكل (${subItems.length})</button>
+            <button class="btn btn-danger" style="font-size:12px;padding:5px 10px;" onclick="closeSubjectCard(event)">✕ إغلاق</button>
+          </div>
+        </div>
+        <div class="inside-nav-trail" onclick="event.stopPropagation()">${trail.join(' ← ')}</div>
+      `;
+
+      if (!selectedChapter && !showAllInSubject) {
+        if (!chapters.length && !unassignedItems.length) {
+          bodyHtml += `<p style="color:var(--muted);font-size:13px;" onclick="event.stopPropagation()">لا توجد محاور أو دروس مضافة لهذه المادة بعد. جرّب «تحديث فوري» أو أضف محوراً من «إدارة التطبيق».</p>`;
+          return bodyHtml;
+        }
+
+        const chapterCards = chapters.map(ch => {
+          const chItems = getItemsForChapter(sub.name, ch);
+          const chCount = chItems.length;
+          const vipCount = chItems.filter(c => c.access_level === 'vip').length;
+          const freeCount = chCount - vipCount;
+
+          let vipBadgeHtml = '';
+          if (chCount > 0 && vipCount > 0 && freeCount > 0) {
+            vipBadgeHtml = `<span class="chapter-free-pill">${freeCount} مجاني</span><span class="chapter-vip-pill">👑 ${vipCount} VIP</span>`;
+          } else if (chCount > 0 && vipCount > 0) {
+            vipBadgeHtml = `<span class="chapter-vip-pill">👑 VIP</span>`;
+          } else if (chCount > 0) {
+            vipBadgeHtml = `<span class="chapter-free-pill">مجاني</span>`;
+          }
+
+          return `
+            <div class="chapter-card" onclick="selectChapterInside('${ch.replace(/'/g, "\\'")}', event)">
+              <div class="chapter-title">📌 ${ch}</div>
+              <div class="chapter-meta"><span>${chCount} مورد</span>${vipBadgeHtml}</div>
+            </div>
+          `;
+        });
+
+        if (unassignedItems.length) {
+          chapterCards.push(`
+            <div class="chapter-card" style="border-style:dashed;" onclick="selectChapterInside('${UNASSIGNED_CHAPTER_KEY}', event)">
+              <div class="chapter-title">🗂️ موارد عامة / بدون محور</div>
+              <div class="chapter-meta"><span>${unassignedItems.length} مورد</span><span class="chapter-free-pill">متاح</span></div>
+            </div>
+          `);
+        }
+
+        bodyHtml += `<div class="chapters-grid">` + chapterCards.join('') + `</div>`;
+        return bodyHtml;
+      }
+
+      if (selectedChapter) {
+        const chItems = getItemsForChapter(sub.name, selectedChapter);
+        const otherItems = chItems.filter(c => isOtherSubtype(c.type || c.format));
+
+        const subtypeCards = CORE_SUBTYPES.map(st => {
+          const count = chItems.filter(c => isSameSubtype(c.type || c.format, st)).length;
+          const activeCls = selectedSubtype === st ? 'active' : '';
+          return `
+            <div class="subtype-card ${activeCls}" onclick="selectSubtypeInside('${st}', event)">
+              <span class="subtype-name">${st}</span>
+              <span class="subtype-sub">${count} مورد</span>
+            </div>
+          `;
+        });
+
+        if (otherItems.length) {
+          const activeCls = selectedSubtype === OTHER_SUBTYPE_KEY ? 'active' : '';
+          subtypeCards.push(`
+            <div class="subtype-card ${activeCls}" onclick="selectSubtypeInside('${OTHER_SUBTYPE_KEY}', event)">
+              <span class="subtype-name">أنواع أخرى</span>
+              <span class="subtype-sub">${otherItems.length} مورد</span>
+            </div>
+          `);
+        }
+
+        bodyHtml += `<div class="subtypes-grid">` + subtypeCards.join('') + `</div>`;
+
+        if (selectedSubtype) {
+          const filtered = selectedSubtype === OTHER_SUBTYPE_KEY
+            ? otherItems
+            : chItems.filter(c => isSameSubtype(c.type || c.format, selectedSubtype));
+          bodyHtml += `<div class="inside-items-area">${renderContentCardsHtml(filtered)}</div>`;
+        } else if (chItems.length) {
+          bodyHtml += `<div class="inside-items-area"><p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;font-weight:700;">اختر نوع المحتوى أعلاه لعرضه، أو استعرض جميع موارد المحور (${chItems.length}):</p>${renderContentCardsHtml(chItems)}</div>`;
+        }
+        return bodyHtml;
+      }
+
+      bodyHtml += `<div class="inside-items-area">${renderContentCardsHtml(subItems)}</div>`;
+      return bodyHtml;
+    }
+
+    function renderSubjectsGrid() {
+      const grid = document.getElementById('subjectsGrid');
+      grid.innerHTML = SUBJECTS.map(sub => {
+        const subItems = allContents.filter(c => isSameSubject(c.subject, sub.name));
+        const doneCount = subItems.filter(c => userProfile.completed.includes(String(c.id))).length;
+        const pct = subItems.length ? Math.round((doneCount / subItems.length) * 100) : 0;
+        const isExpanded = isSameSubject(selectedSubject, sub.name);
+
+        if (isExpanded) {
+          return `<div class="subject-card expanded">${renderExpandedSubjectBody(sub)}</div>`;
+        }
+
+        return `
+          <div class="subject-card" onclick="selectSubject('${sub.name}', event)">
+            <div class="subject-icon">${sub.icon}</div>
+            <div class="subject-name">${sub.name}</div>
+            <div style="font-size:11.5px;color:var(--muted);">${subItems.length} موارد</div>
+            <div class="progress-mini"><div class="progress-mini-fill" style="width:${pct}%"></div></div>
+            <div class="progress-label">الإنجاز: ${pct}%</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function refreshFromCloud(event) {
+      if (event) event.stopPropagation();
+      const btn = document.getElementById('cloudSyncBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ جاري التحديث...';
+      }
+      try {
+        Object.keys(localStorage)
+          .filter(k => k.startsWith(BODY_CACHE_PREFIX))
+          .forEach(k => localStorage.removeItem(k));
+        allContents.forEach(item => { delete item.body_text; });
+
+        await Promise.all([
+          fetchChapters(true),
+          fetchContents(true)
+        ]);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '🔄 تحديث فوري من السحابة';
+        }
+      }
+    }
+
+    async function fetchContents(forceRefresh = false) {
+      if (!forceRefresh) {
+        try {
+          const cachedRaw = localStorage.getItem(CACHE_KEY);
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (cached && Array.isArray(cached.items) && (Date.now() - cached.ts) < CACHE_TTL_MS) {
+              allContents = cached.items;
+              renderSubjectsGrid();
+              renderAdminContents();
+              loadRoomResources();
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      const { data, error } = await db
+        .from('contents')
+        .select('id, title, subject, chapter, type, access_level, description, file_url, created_at')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error(error);
+        if (forceRefresh) showToast('تعذّر التحديث من السحابة: ' + error.message);
+        return;
+      }
+
+      allContents = data || [];
+      safeStorageSet(CACHE_KEY, JSON.stringify({ ts: Date.now(), items: allContents }));
+
+      renderSubjectsGrid();
+      renderAdminContents();
+      loadRoomResources();
+      if (forceRefresh) showToast('تم التحديث الفوري من السحابة بنجاح ✅');
+    }
+
+    async function getLazyBodyText(item) {
+      const idStr = String(item.id);
+      if (item.body_text) return item.body_text;
+
+      const localKey = BODY_CACHE_PREFIX + idStr;
+      const savedBody = localStorage.getItem(localKey);
+      if (savedBody !== null) {
+        item.body_text = savedBody;
+        return savedBody;
+      }
+
+      const { data, error } = await db
+        .from('contents')
+        .select('body_text')
+        .eq('id', item.id)
+        .single();
+
+      if (error || !data) return '';
+      const text = data.body_text || '';
+      item.body_text = text;
+      safeStorageSet(localKey, text);
+      return text;
+    }
+
+    function extractDriveUrl(rawText) {
+      if (!rawText || typeof rawText !== 'string') return '';
+      const match = rawText.match(/https?:\/\/(?:drive|docs)\.google\.com\/[^\s"'<>]+/i);
+      return match ? match[0].trim() : '';
+    }
+
+    function toEmbedUrl(rawUrl) {
+      if (!rawUrl) return { kind: 'iframe', src: '' };
+      const url = rawUrl.trim();
+
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch && ytMatch[1]) {
+        return { kind: 'iframe', src: `https://www.youtube.com/embed/${ytMatch[1]}` };
+      }
+
+      const gdFileMatch = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+      if (gdFileMatch && gdFileMatch[1]) {
+        return { kind: 'iframe', src: `https://drive.google.com/file/d/${gdFileMatch[1]}/preview` };
+      }
+
+      const gdIdMatch = url.match(/drive\.google\.com\/(?:open|uc)\?[^"'<\s]*[?&]id=([A-Za-z0-9_-]+)/);
+      if (gdIdMatch && gdIdMatch[1]) {
+        return { kind: 'iframe', src: `https://drive.google.com/file/d/${gdIdMatch[1]}/preview` };
+      }
+
+      if (url.match(/\.(mp4|webm|ogg)(\?.*)?$/i)) {
+        return { kind: 'video', src: url };
+      }
+
+      return { kind: 'iframe', src: url };
+    }
+
+    function isHtmlMarkup(str) {
+      if (!str) return false;
+      const trimmed = str.trim();
+      return trimmed.startsWith('<!DOCTYPE') || trimmed.startsWith('<html') || /<(div|section|style|script|h1|h2|p|table)\b/i.test(trimmed);
+    }
+
+    async function openContent(idStr) {
+      const item = allContents.find(c => String(c.id) === idStr);
+      if (!item) return;
+
+      const canAccessVip = hasEffectiveVipAccess();
+      if (item.access_level === 'vip' && !canAccessVip) {
+        showToast('هذا المحتوى مخصص لمشتركي VIP 👑');
+        switchTab('account');
+        return;
+      }
+
+      saveLastReviewed(item);
+
+      const chPart = item.chapter ? ` — ${item.chapter}` : '';
+      document.getElementById('modalTitle').textContent = `${item.subject}${chPart} — ${item.title}`;
+      const body = document.getElementById('modalBody');
+      body.innerHTML = '<p style="color:var(--muted);padding:12px;">⏳ جاري تحضير المحتوى...</p>';
+      document.getElementById('viewerModal').classList.add('open');
+
+      const bodyText = await getLazyBodyText(item);
+      const url = (item.file_url || item.url || '').trim();
+      const type = (item.type || item.format || '').toUpperCase();
+      body.innerHTML = '';
+
+      const driveLink = extractDriveUrl(url) || extractDriveUrl(bodyText);
+
+      if (driveLink) {
+        const embedded = toEmbedUrl(driveLink);
+        const wrap = document.createElement('div');
+        wrap.style.display = 'flex';
+        wrap.style.flexDirection = 'column';
+        wrap.style.gap = '10px';
+
+        const iframe = document.createElement('iframe');
+        iframe.className = 'viewer-frame';
+        iframe.allow = 'autoplay; fullscreen; encrypted-media';
+        iframe.src = embedded.src;
+        wrap.appendChild(iframe);
+
+        const extLink = document.createElement('a');
+        extLink.href = driveLink;
+        extLink.target = '_blank';
+        extLink.rel = 'noopener noreferrer';
+        extLink.textContent = 'فتح الملف في نافذة جديدة';
+        extLink.style.cssText = 'text-align:center;padding:10px 14px;border-radius:10px;background:#EBF4FB;color:#155380;text-decoration:none;font-weight:800;';
+        wrap.appendChild(extLink);
+
+        body.appendChild(wrap);
+      } else if (bodyText && (type === 'HTML' || isHtmlMarkup(bodyText))) {
+        const iframe = document.createElement('iframe');
+        iframe.className = 'viewer-frame';
+        iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+        iframe.srcdoc = bodyText;
+        body.appendChild(iframe);
+      } else if (bodyText) {
+        const div = document.createElement('div');
+        div.className = 'text-reader';
+        div.textContent = bodyText;
+        body.appendChild(div);
+      } else if (url) {
+        const embedded = toEmbedUrl(url);
+        if (embedded.kind === 'video') {
+          body.innerHTML = `<video controls autoplay style="width:100%;border-radius:12px;max-height:68vh;" src="${embedded.src}"></video>`;
+        } else {
+          const iframe = document.createElement('iframe');
+          iframe.className = 'viewer-frame';
+          iframe.allow = 'autoplay; fullscreen; encrypted-media';
+          iframe.src = embedded.src;
+          body.appendChild(iframe);
+        }
+      } else {
+        body.innerHTML = `<p>لا يوجد محتوى مرفق للعرض.</p>`;
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('viewerModal').classList.remove('open');
+      document.getElementById('modalBody').innerHTML = '';
+    }
+
+    function toggleComplete(idStr) {
+      const idx = userProfile.completed.indexOf(idStr);
+      if (idx === -1) {
+        userProfile.completed.push(idStr);
+        safeStorageSet('bac_completed', JSON.stringify(userProfile.completed));
+        renderSubjectsGrid();
+        addPoints(10, 'إتمام مراجعة مورد!');
+      } else {
+        userProfile.completed.splice(idx, 1);
+        safeStorageSet('bac_completed', JSON.stringify(userProfile.completed));
+        renderSubjectsGrid();
+        scheduleProfileSync();
+      }
+    }
+
+    function toggleFavorite(idStr) {
+      const idx = userProfile.favorites.indexOf(idStr);
+      if (idx === -1) {
+        userProfile.favorites.push(idStr);
+        showToast('أُضيف إلى مفضلة ليلة الامتحان ⭐');
+      } else {
+        userProfile.favorites.splice(idx, 1);
+      }
+      safeStorageSet('bac_favorites', JSON.stringify(userProfile.favorites));
+      renderSubjectsGrid();
+      scheduleProfileSync();
+    }
+
+    let timerSeconds = 25 * 60;
+    let initialSeconds = 25 * 60;
+    let timerInterval = null;
+
+    function setTimerMinutes(mins, btn) {
+      pauseTimer();
+      initialSeconds = mins * 60;
+      timerSeconds = initialSeconds;
+      updateTimerDisplay();
+      document.querySelectorAll('#sec-studyroom .chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          pauseTimer();
+          addPoints(20, 'أتممت جلسة تركيز كاملة في قاعة المراجعة!');
+          resetTimer();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerSeconds = initialSeconds;
+      updateTimerDisplay();
+    }
+
+    let todos = JSON.parse(localStorage.getItem('bac_todos') || '[]');
+    function renderTodos() {
+      const list = document.getElementById('todoList');
+      list.innerHTML = todos.map((t, i) => `
+        <div class="todo-item ${t.done ? 'checked' : ''}">
+          <span onclick="toggleTodo(${i})" style="cursor:pointer;">${t.done ? '✅' : '⬜'} ${t.text}</span>
+          <button class="btn btn-danger" style="padding:3px 8px;font-size:11px;" onclick="deleteTodo(${i})">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function addTodo() {
+      const inp = document.getElementById('todoInput');
+      if (!inp.value.trim()) return;
+      todos.push({ text: inp.value.trim(), done: false });
+      inp.value = '';
+      safeStorageSet('bac_todos', JSON.stringify(todos));
+      renderTodos();
+    }
+
+    function toggleTodo(i) {
+      todos[i].done = !todos[i].done;
+      safeStorageSet('bac_todos', JSON.stringify(todos));
+      renderTodos();
+      if (todos[i].done) addPoints(5, 'إنجاز هدف مراجعة!');
+    }
+
+    function deleteTodo(i) {
+      todos.splice(i, 1);
+      safeStorageSet('bac_todos', JSON.stringify(todos));
+      renderTodos();
+    }
+
+    function saveNotes() {
+      safeStorageSet('bac_notes', document.getElementById('quickNotes').value);
+    }
+
+    function loadRoomResources() {
+      const sub = document.getElementById('roomSubjectSelect').value;
+      document.getElementById('roomResTitle').textContent = `📚 موارد مادة ${sub} داخل القاعة`;
+      const items = allContents.filter(c => isSameSubject(c.subject, sub));
+      const grid = document.getElementById('roomResourcesGrid');
+      if (!items.length) {
+        grid.innerHTML = '<p style="color:var(--muted);">لا توجد موارد مضافة لهذه المادة بعد.</p>';
+        return;
+      }
+      const canAccessVip = hasEffectiveVipAccess();
+      grid.innerHTML = items.map(item => {
+        const locked = item.access_level === 'vip' && !canAccessVip;
+        return `
+          <div class="content-item">
+            <div>
+              <span class="type-badge">${item.type || 'درس'}</span>
+              <h4 class="content-title" style="margin-top:6px;">${item.title}</h4>
+            </div>
+            ${locked
+              ? `<button class="btn btn-orange" onclick="switchTab('account')">🔒 VIP</button>`
+              : `<button class="btn btn-primary" onclick="openContent('${item.id}')">فتح الآن</button>`
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCalculator() {
+      const box = document.getElementById('calcInputs');
+      box.innerHTML = SUBJECTS.map((s, idx) => `
+        <div class="calc-row">
+          <span style="font-weight:800;">${s.icon} ${s.name}</span>
+          <span style="font-size:12px;color:var(--muted);">الضارب: ${s.coeff}</span>
+          <input type="number" id="note_${idx}" min="0" max="20" step="0.25" placeholder="العدد / 20" />
+        </div>
+      `).join('');
+    }
+
+    function calculateBac() {
+      let total = 0, coeffs = 0;
+      SUBJECTS.forEach((s, idx) => {
+        const val = parseFloat(document.getElementById(`note_${idx}`).value);
+        if (!isNaN(val)) {
+          total += val * s.coeff;
+          coeffs += s.coeff;
+        }
+      });
+      if (!coeffs) return showToast('أدخل عدداً واحداً على الأقل');
+      const avg = (total / coeffs).toFixed(2);
+      const res = document.getElementById('avgResultBox');
+      res.classList.remove('hidden');
+      res.innerHTML = `المعدل التقديري: <span style="color:#FFD166;">${avg} / 20</span> ${avg >= 10 ? '🎉 ناجح بإذن الله!' : '💪 واصل المراجعة لرفعه!'}`;
+    }
+
+    async function publishContent() {
+      const title = document.getElementById('admTitle').value.trim();
+      const subject = document.getElementById('admSubject').value;
+      const chapter = document.getElementById('admChapter').value;
+      const type = document.getElementById('admType').value;
+      const access_level = document.getElementById('admAccess').value;
+      const customDesc = document.getElementById('admDesc').value.trim();
+      let body_text = document.getElementById('admBodyText').value.trim();
+      let file_url = document.getElementById('admUrl').value.trim();
+      const fileInput = document.getElementById('admFile');
+
+      if (!title) return showToast('يرجى كتابة عنوان المحتوى');
+
+      const btn = document.getElementById('publishBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ جاري التثبيت والنشر...';
+
+      try {
+        if (fileInput.files && fileInput.files[0]) {
+          const file = fileInput.files[0];
+          const isInlineFile = /\.(html?|txt)$/i.test(file.name) || file.type === 'text/html' || file.type === 'text/plain';
+
+          if (isInlineFile) {
+            body_text = await file.text();
+            file_url = null;
+          } else {
+            const cleanName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+            const { error: upErr } = await db.storage.from('bac-files').upload(cleanName, file);
+            if (upErr) throw upErr;
+
+            const { data: pubData } = db.storage.from('bac-files').getPublicUrl(cleanName);
+            file_url = pubData.publicUrl;
+          }
+        }
+
+        const fallbackDesc = body_text && !isHtmlMarkup(body_text)
+          ? body_text.slice(0, 120)
+          : `مورد ${type} في مادة ${subject}${chapter ? ' — ' + chapter : ''}`;
+
+        const payload = {
+          title,
+          subject,
+          chapter: chapter || null,
+          type,
+          access_level,
+          body_text: body_text || null,
+          file_url: file_url || null,
+          description: customDesc || fallbackDesc
+        };
+
+        let insertedRows = null;
+        let insRes = await db
+          .from('contents')
+          .insert(payload)
+          .select('id, title, subject, chapter, type, access_level, description, file_url, created_at');
+
+        if (insRes.error && /chapter/i.test(insRes.error.message || '')) {
+          const fallbackPayload = { ...payload };
+          delete fallbackPayload.chapter;
+          insRes = await db
+            .from('contents')
+            .insert(fallbackPayload)
+            .select('id, title, subject, type, access_level, description, file_url, created_at');
+        }
+
+        if (insRes.error) throw insRes.error;
+        insertedRows = insRes.data;
+
+        const createdItem = (insertedRows && insertedRows[0]) || { ...payload, id: Date.now(), created_at: new Date().toISOString() };
+        if (!createdItem.chapter && chapter) createdItem.chapter = chapter;
+        if (body_text) {
+          createdItem.body_text = body_text;
+          safeStorageSet(BODY_CACHE_PREFIX + String(createdItem.id), body_text);
+        }
+
+        allContents = [createdItem, ...allContents];
+        safeStorageSet(CACHE_KEY, JSON.stringify({ ts: Date.now(), items: allContents }));
+
+        document.getElementById('admTitle').value = '';
+        document.getElementById('admDesc').value = '';
+        document.getElementById('admBodyText').value = '';
+        document.getElementById('admUrl').value = '';
+        fileInput.value = '';
+
+        renderSubjectsGrid();
+        renderAdminContents();
+        loadRoomResources();
+        showToast('تم تثبيت المحتوى في التطبيق بنجاح 🚀');
+      } catch (err) {
+        console.error(err);
+        showToast('حدث خطأ أثناء النشر: ' + (err.message || 'تحقق من الإعدادات'));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '📤 نشر وتثبيت المحتوى في التطبيق';
+      }
+    }
+
+    async function toggleContentAccess(id) {
+      const item = allContents.find(c => String(c.id) === String(id));
+      if (!item) return;
+
+      const nextAccess = item.access_level === 'vip' ? 'free' : 'vip';
+      const { error } = await db
+        .from('contents')
+        .update({ access_level: nextAccess })
+        .eq('id', id);
+
+      if (error) {
+        console.error('Access update error:', error);
+        showToast('تعذّر تحديث صلاحية المحتوى: ' + error.message);
+        return;
+      }
+
+      item.access_level = nextAccess;
+      safeStorageSet(CACHE_KEY, JSON.stringify({ ts: Date.now(), items: allContents }));
+
+      renderSubjectsGrid();
+      renderAdminContents();
+      loadRoomResources();
+      showToast(nextAccess === 'vip' ? 'تم تحويل المحتوى إلى VIP 👑' : 'تم فتح المحتوى للجميع (مجاني) ✅');
+    }
+
+    function syncEditChapterOptions(preferredChapter = '') {
+      const sub = document.getElementById('editSubject')?.value;
+      const sel = document.getElementById('editChapter');
+      if (!sub || !sel) return;
+      const chapters = getSubjectChapters(sub);
+      sel.innerHTML = `<option value="">— بدون محور محدد —</option>` +
+        chapters.map(ch => `<option value="${ch}">${ch}</option>`).join('');
+      if (preferredChapter) {
+        sel.value = preferredChapter;
+      }
+    }
+
+    async function openEditModal(id) {
+      const item = allContents.find(c => String(c.id) === String(id));
+      if (!item) return;
+
+      const fullBody = await getLazyBodyText(item);
+
+      document.getElementById('editContentId').value = item.id;
+      document.getElementById('editTitle').value = item.title || '';
+
+      const subSel = document.getElementById('editSubject');
+      subSel.innerHTML = SUBJECTS.map(s => `<option value="${s.name}">${s.icon} ${s.name}</option>`).join('');
+      subSel.value = item.subject || SUBJECTS[0].name;
+
+      syncEditChapterOptions(item.chapter || '');
+
+      const typeSel = document.getElementById('editType');
+      const currentType = item.type || item.format || 'ملخص';
+      if (!Array.from(typeSel.options).some(o => o.value === currentType)) {
+        const opt = document.createElement('option');
+        opt.value = currentType;
+        opt.textContent = currentType;
+        typeSel.appendChild(opt);
+      }
+      typeSel.value = currentType;
+
+      document.getElementById('editAccess').value = item.access_level === 'vip' ? 'vip' : 'free';
+      document.getElementById('editDesc').value = item.description || '';
+      document.getElementById('editUrl').value = item.file_url || item.url || '';
+      document.getElementById('editBodyText').value = fullBody || '';
+
+      document.getElementById('editContentModal').classList.add('open');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editContentModal').classList.remove('open');
+    }
+
+    async function saveEditedContent() {
+      const id = document.getElementById('editContentId').value;
+      const title = document.getElementById('editTitle').value.trim();
+      const subject = document.getElementById('editSubject').value;
+      const chapter = document.getElementById('editChapter').value;
+      const type = document.getElementById('editType').value;
+      const access_level = document.getElementById('editAccess').value;
+      const description = document.getElementById('editDesc').value.trim();
+      const file_url = document.getElementById('editUrl').value.trim();
+      const body_text = document.getElementById('editBodyText').value;
+
+      if (!id || !title) return showToast('يرجى إدخال عنوان المحتوى');
+
+      const btn = document.getElementById('saveEditBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ جاري الحفظ...';
+
+      try {
+        const updatePayload = {
+          title,
+          subject,
+          chapter: chapter || null,
+          type,
+          access_level,
+          description: description || null,
+          file_url: file_url || null,
+          body_text: body_text.trim() ? body_text : null
+        };
+
+        let { error } = await db
+          .from('contents')
+          .update(updatePayload)
+          .eq('id', id);
+
+        if (error && /chapter/i.test(error.message || '')) {
+          const fallbackPayload = { ...updatePayload };
+          delete fallbackPayload.chapter;
+          const retry = await db.from('contents').update(fallbackPayload).eq('id', id);
+          error = retry.error;
+        }
+
+        if (error) throw error;
+
+        const idx = allContents.findIndex(c => String(c.id) === String(id));
+        if (idx !== -1) {
+          allContents[idx] = {
+            ...allContents[idx],
+            title,
+            subject,
+            chapter: chapter || null,
+            type,
+            access_level,
+            description: description || `مورد ${type} في مادة ${subject}${chapter ? ' — ' + chapter : ''}`,
+            file_url: file_url || null,
+            body_text: body_text.trim() ? body_text : null
+          };
+        }
+
+        const bodyKey = BODY_CACHE_PREFIX + String(id);
+        if (body_text.trim()) {
+          safeStorageSet(bodyKey, body_text);
+        } else {
+          localStorage.removeItem(bodyKey);
+        }
+
+        safeStorageSet(CACHE_KEY, JSON.stringify({ ts: Date.now(), items: allContents }));
+
+        closeEditModal();
+        renderSubjectsGrid();
+        renderAdminContents();
+        loadRoomResources();
+        showToast('تم حفظ التعديلات بنجاح ✅');
+      } catch (err) {
+        console.error('Edit error:', err);
+        showToast('تعذّر حفظ التعديل: ' + (err.message || 'تحقق من الصلاحيات'));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 حفظ التعديلات';
+      }
+    }
+
+    async function deleteContent(id) {
+      if (!id) return;
+
+      const targetItem = allContents.find(c => String(c.id) === String(id));
+      const { error } = await db.from('contents').delete().eq('id', id);
+
+      if (error) {
+        console.error('Delete error:', error);
+        showToast('تعذّر الحذف من قاعدة البيانات: ' + error.message);
+        return;
+      }
+
+      allContents = allContents.filter(c => String(c.id) !== String(id));
+      localStorage.removeItem(BODY_CACHE_PREFIX + String(id));
+      safeStorageSet(CACHE_KEY, JSON.stringify({ ts: Date.now(), items: allContents }));
+
+      renderSubjectsGrid();
+      renderAdminContents();
+      loadRoomResources();
+
+      if (targetItem?.file_url && targetItem.file_url.includes('/bac-files/')) {
+        const filePath = targetItem.file_url.split('/bac-files/')[1]?.split('?')[0];
+        if (filePath) {
+          await db.storage.from('bac-files').remove([decodeURIComponent(filePath)]);
+        }
+      }
+
+      showToast('تم حذف المحتوى نهائياً ✅');
+    }
+
+    function renderAdminContents() {
+      const box = document.getElementById('adminContentsList');
+      if (!box) return;
+      box.innerHTML = allContents.map(c => {
+        const isVip = c.access_level === 'vip';
+        return `
+          <div class="todo-item">
+            <span><strong>[${c.subject}${c.chapter ? ' ← ' + c.chapter : ''}]</strong> ${c.title} (${c.type || ''}) — ${isVip ? 'VIP 👑' : 'مجاني'}</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-primary" style="padding:4px 10px;font-size:12px;" onclick="openEditModal('${c.id}')">✏️ تعديل</button>
+              <button class="btn ${isVip ? 'btn-outline' : 'btn-orange'}" style="padding:4px 10px;font-size:12px;" onclick="toggleContentAccess('${c.id}')">
+                ${isVip ? '🔓 جعله مجانياً' : '👑 جعله VIP'}
+              </button>
+              <button class="btn btn-danger" style="padding:4px 10px;font-size:12px;" onclick="deleteContent('${c.id}')">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function onStudentSearch() {
+      clearTimeout(studentSearchTimer);
+      studentSearchTimer = setTimeout(() => {
+        loadAdminData(0);
+      }, 300);
+    }
+
+    function changeStudentsPage(delta) {
+      const nextPage = Math.max(0, studentsPage + delta);
+      loadAdminData(nextPage);
+    }
+
+    function renderLatestGeneratedCodeBanner() {
+      const box = document.getElementById('latestGeneratedCodeBox');
+      const codeEl = document.getElementById('latestCodeText');
+      const daysEl = document.getElementById('latestCodeDays');
+      if (!box || !codeEl || !daysEl) return;
+
+      if (!lastGeneratedCodeRecord || !lastGeneratedCodeRecord.code) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const d = Number(lastGeneratedCodeRecord.duration_days || 30);
+      const dayLabel = d === 1 ? 'يوم واحد' : (d === 2 ? 'يومان' : `${d} يوماً`);
+      codeEl.textContent = lastGeneratedCodeRecord.code;
+      daysEl.textContent = dayLabel;
+      box.classList.remove('hidden');
+    }
+
+    async function copyVipCode(codeStr) {
+      const clean = String(codeStr || '').trim();
+      if (!clean) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(clean);
+          showToast(`تم نسخ الكود: ${clean} 📋`);
+          return;
+        }
+      } catch (e) {}
+
+      const temp = document.createElement('textarea');
+      temp.value = clean;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(`تم نسخ الكود: ${clean} 📋`);
+      } catch (e) {
+        showToast(`الكود: ${clean}`);
+      } finally {
+        document.body.removeChild(temp);
+      }
+    }
+
+    async function loadAdminData(page = studentsPage) {
+      studentsPage = Math.max(0, page);
+
+      const { data: codes, error: codesError } = await db
+        .from('vip_codes')
+        .select('code, duration_days, is_used, used_by_email')
+        .order('created_at', { ascending: false })
+        .limit(30);
+
+      let listCodes = Array.isArray(codes) ? [...codes] : [];
+      if (codesError) {
+        console.warn('VIP codes fetch warning:', codesError.message);
+      }
+
+      if (lastGeneratedCodeRecord && lastGeneratedCodeRecord.code) {
+        const alreadyPresent = listCodes.some(c => String(c.code).toUpperCase() === String(lastGeneratedCodeRecord.code).toUpperCase());
+        if (!alreadyPresent) {
+          listCodes = [{
+            code: lastGeneratedCodeRecord.code,
+            duration_days: lastGeneratedCodeRecord.duration_days,
+            is_used: false,
+            used_by_email: null
+          }, ...listCodes];
+        }
+      }
+
+      const codesBox = document.getElementById('vipCodesList');
+      codesBox.innerHTML = listCodes.map(c => `
+        <div class="todo-item">
+          <span style="font-family:monospace;font-weight:900;">${c.code} (${c.duration_days}ي)</span>
+          <div class="code-row-actions">
+            <span style="font-size:12px;color:${c.is_used ? 'var(--danger)' : 'var(--success)'};">
+              ${c.is_used ? 'مستعمل (' + (c.used_by_email || '') + ')' : 'جاهز للإرسال ✅'}
+            </span>
+            <button class="btn btn-outline" style="padding:3px 8px;font-size:11px;" onclick="copyVipCode('${String(c.code).replace(/'/g, "\\'")}')">📋 نسخ</button>
+          </div>
+        </div>
+      `).join('');
+
+      renderLatestGeneratedCodeBanner();
+
+      const q = (document.getElementById('studentSearchInput')?.value || '').trim();
+      const from = studentsPage * STUDENTS_PAGE_SIZE;
+      const to = from + STUDENTS_PAGE_SIZE - 1;
+
+      let query = db
+        .from('profiles')
+        .select('id, full_name, email, points, is_vip')
+        .order('created_at', { ascending: false })
+        .range(from, to);
+
+      if (q) {
+        query = query.or(`full_name.ilike.%${q}%,email.ilike.%${q}%`);
+      }
+
+      const { data: profs } = await query;
+      const list = profs || [];
+      const stBox = document.getElementById('studentsList');
+      stBox.innerHTML = list.length
+        ? list.map(p => `
+            <div class="todo-item">
+              <span>${p.full_name || p.email} (${p.points || 0} XP)</span>
+              <button class="btn ${p.is_vip ? 'btn-danger' : 'btn-orange'}" style="padding:4px 9px;font-size:11px;"
+                onclick="toggleStudentVip('${p.id}', ${!p.is_vip})">
+                ${p.is_vip ? 'إلغاء VIP' : 'تفعيل VIP'}
+              </button>
+            </div>
+          `).join('')
+        : '<p style="color:var(--muted);font-size:13px;">لا توجد نتائج مطابقة.</p>';
+
+      document.getElementById('studentsPageLabel').textContent = `صفحة ${studentsPage + 1}`;
+      document.getElementById('prevStudentsBtn').disabled = studentsPage === 0;
+      document.getElementById('nextStudentsBtn').disabled = list.length < STUDENTS_PAGE_SIZE;
+    }
+
+    function syncCustomDaysInput() {
+      const sel = document.getElementById('codeDuration');
+      const wrap = document.getElementById('customDaysWrap');
+      const inp = document.getElementById('customDaysInput');
+      if (!sel || !wrap || !inp) return;
+      const isCustom = sel.value === 'custom';
+      wrap.classList.toggle('hidden', !isCustom);
+      if (isCustom && !inp.value) {
+        inp.focus();
+      }
+    }
+
+    async function generateVipCode() {
+      const selVal = document.getElementById('codeDuration').value;
+      let days = 30;
+
+      if (selVal === 'custom') {
+        const rawCustom = document.getElementById('customDaysInput').value.trim();
+        days = Math.floor(Number(rawCustom));
+        if (!rawCustom || isNaN(days) || days < 1 || days > 3650) {
+          return showToast('أدخل عدد أيام صحيحاً (من 1 إلى 3650 يوماً)');
+        }
+      } else {
+        days = Number(selVal);
+      }
+
+      const btn = document.getElementById('generateCodeBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳...';
+      }
+
+      try {
+        const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+        const code = `BAC-${rand}-VIP`;
+        const { error } = await db.from('vip_codes').insert({ code, duration_days: days });
+
+        if (error) {
+          console.error('VIP code insert error:', error);
+          showToast('تعذّر حفظ الكود: ' + error.message);
+          return;
+        }
+
+        lastGeneratedCodeRecord = { code, duration_days: days, ts: Date.now() };
+        safeStorageSet(LAST_VIP_CODE_KEY, JSON.stringify(lastGeneratedCodeRecord));
+        renderLatestGeneratedCodeBanner();
+
+        if (selVal === 'custom') {
+          document.getElementById('customDaysInput').value = '';
+        }
+
+        showToast(`تم توليد الكود (${days} يوماً): ${code}`);
+        await loadAdminData(studentsPage);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'توليد كود';
+        }
+      }
+    }
+
+    async function toggleStudentVip(userId, newState) {
+      await db.from('profiles').update({ is_vip: newState }).eq('id', userId);
+      showToast('تم تحديث حالة اشتراك التلميذ');
+      loadAdminData(studentsPage);
+    }
+  </script>
+</body>
+</html>
