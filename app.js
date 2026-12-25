@@ -1561,10 +1561,7 @@
           } catch (e) {}
         }
         if (!db) return;
-        const res = await db
-          .from('contents')
-          .select('id, title, subject, chapter, type, access_level, description, file_url, created_at')
-          .order('created_at', { ascending: false });
+        const res = await  db.rpc('list_contents');
         if (res.error) {
           if (forceRefresh) showToast('تعذّر التحديث من السحابة: ' + res.error.message);
           return;
@@ -1587,7 +1584,7 @@
           return savedBody;
         }
         if (!db) return '';
-        const res = await db.from('contents').select('body_text').eq('id', item.id).single();
+        const res = await  db.rpc('get_lesson', { p_id: idStr}) ;
         if (res.error || !res.data) return '';
         const text = res.data.body_text || '';
         item.body_text = text;
