@@ -1579,14 +1579,14 @@
         if (item.body_text) return item.body_text;
         const localKey = BODY_CACHE_PREFIX + idStr;
         const savedBody = localStorage.getItem(localKey);
-        if (savedBody !== null) {
+        if (savedBody &&  savedBody !== null) {
           item.body_text = savedBody;
           return savedBody;
         }
         if (!db) return '';
         const res = await  db.rpc('get_lesson', { p_id: idStr}) ;
         if (res.error || !res.data) return '';
-        const text = res.data.body_text || '';
+        const text = res.data[0]?.body_text || '';
         item.body_text = text;
         safeStorageSet(localKey, text);
         return text;
